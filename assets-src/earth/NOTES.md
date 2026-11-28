@@ -8664,3 +8664,13 @@ If the loop is not running (the second number is 0), start it again as the H60R 
 - First line of p13.txt: 0. Second line: "PACK earth_builder p13 11:40:05 chunks 2 left 3 failed 0 next: uranus.rise 4404-4405 list: # earth_builder v1".
 - Loop pid 11008 alive; drawing now uranus.rise 4404-4405 (began 11:40:05); free disk 5897 MB.
 - Sent so far: b0, p0 to p13. Next to send: p14 (waiter `bash /tmp/h60r-wait.sh 14`).
+
+### 12:44 UTC, 28 Nov: job H60R, pack p14 sent
+
+- 12:11:10: uranus.rise 4404-4405 done ("wrote uranus.rise.part000.mp4 frames 4404-4405 render 1847 s encode 0.7 s", RC film 0).
+- 12:44:24: uranus.rise 4406-4407 done ("wrote uranus.rise.part000.mp4 frames 4406-4407 render 1975 s encode 0.7 s", RC film 0).
+- 12:44:24: /tmp/h60-earth_builder-p14.done appeared. Sent to /root at 12:44:43 with the text `H60 earth_builder p14` and the two files attached (tar 194560 bytes: uranus.rise.span4404-4405.mp4 and .json, uranus.rise.span4406-4407.mp4 and .json, h60r-state.txt).
+- First line of p14.txt: 0. Second line: "PACK earth_builder p14 12:44:24 chunks 2 left 1 failed 0 next: uranus.rise 4408-4409 list: # earth_builder v1".
+- Loop pid 11008 alive; drawing now uranus.rise 4408-4409 (began 12:44:24), the last piece of the list as it stands; free disk 5898 MB.
+- Read in /tmp/h60r.sh (lines 23 to 27, not changed): when no piece is left the loop packs at once what is new ("pack idle"), then sleeps 30 s at a time and reads the list again; so p15 should come right when the last piece ends, and after it no pack comes until the list grows.
+- Sent so far: b0, p0 to p14. Next to send: p15 (waiter `bash /tmp/h60r-wait.sh 15`).
