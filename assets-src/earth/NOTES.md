@@ -8684,3 +8684,10 @@ If the loop is not running (the second number is 0), start it again as the H60R 
 - Sent times from my markers: p0 22:12:41, p1 23:49:15, p2 00:39:14, p3 01:33:21, p4 02:18:47, p5 03:27:43, p6 05:08:32, p7 06:02:54, p8 07:15:33, p9 08:00:20, p10 08:55:06, p11 09:49:49, p12 10:43:52, p13 11:40:26, p14 12:44:43, p15 13:20:39. Before them b0 at 21:09:12.
 - Loop pid 11008 alive and idle (no drawing runs); it reads the list again every 30 s. Worktree main-262b9a68 at 41e0350475355d8122f9341e3a923230a8f965b3, `git status --porcelain` shows only "?? node_modules". Free disk 5897 MB.
 - I keep watching (waiter `bash /tmp/h60r-wait.sh 16`) until /root writes that I am free; a new pack comes only if /root adds pieces to the list.
+
+### 15:04 UTC, 28 Nov: job H60R, list empty, waiting for mail (read this first after a break)
+
+- Checks at 13:46:44, 14:20:23, 14:30:32 and 15:04:10: loop pid 11008 alive, no drawing, list 31 lines (30 pieces, all with their chunk), no /tmp/h60-earth_builder-p16.done, free disk 5896 MB.
+- No pack can come now unless /root sends pieces (a mail that starts with `LIST earth_builder` or `H60 MORE`), so from here I wait for mail from /root. I am not free yet: /root has not written it.
+- When a mail comes: copy it verbatim here first; check the loop with `pgrep -af 'bash /tmp/h60r[.]sh'` (if it is gone, start it again from /home/user/workspace/main-262b9a68 with the step 3 line of mail H60R alone in its command and tell /root); run the mail's lines; then watch again with `bash /tmp/h60r-wait.sh 16` and send p16 and later packs as before (text `H60 earth_builder pK`, tar and txt attached, nothing else).
+- Sent so far: b0, p0 to p15, every one once and in order. Chunks stay in out/work/chunks/16x9-final-full-half and the packs in /tmp until /root says they may go.
