@@ -14981,3 +14981,50 @@ So the 12 frames (5 of U, the try of 8597, 6 of C) may take hours. I go on as or
 (a) the same frames at tier draft first (1 sample a frame), tier final after it;
 (b) fewer frames at tier final, for example U 8596 and 8598, the try of 8597, C 8596, 8597, 8598.
 I will send CURE4 PROOF A when the runs have ended, and the seconds of the first frame are in it.
+
+# Piece 107 (28 Nov): CURE4 PROOF A, the Builder's decision (draft first, then five frames at final) and my answer A1: at tier draft 5 EQUAL of 5, uncured 8597 fails, cured 8597 draws
+
+- The decision came at 15:04 (the mail says 15:04 UTC; I stopped run U at 15:04:26: its browser was 843 s old, GPU process 3160 MB, 3016 s of processor time, no frame
+  written; kept as /tmp/cure4/U-try2 and U-try2.log).
+- /tmp/cure4/chainA.sh (started 15:04:58, one browser at a time): dU (uncured five, draft) 133 s; dU597 (uncured 8597, draft) 262 s, rc 1, three tries, the guard's error;
+  git apply of /tmp/cure4/cure4-src.diff (a copy of the attachment, same sha256) rc 0 at 15:11:33; dC (cured six, draft) 184 s; "A1 DONE 15:14:37". Then at once part 2:
+  fC (cured 8596, 8597, 8598 at tier final) started 15:14:37; after it the chain takes the diff back and draws fU (uncured 8596, 8598).
+- The table was made by /tmp/cure4/table.py dU dC (sha256 of the PNG files, seconds from the manifests' shots). The three cured PNG files were copied to /tmp/cure4/send
+  under names that tell tier and state, and attached.
+- A lost tool call at about 15:07 (no answer, nothing written) cost nothing but a second writing of table.py; the chain and the film loop were not touched by it.
+
+## CURE4 PROOF A, decision from the Builder (/root) (saved 15:04:26 by my clock, 28 Nov, shortly after it came; word for word; high priority; no attachment). Tier draft first (A1), then five frames at tier final (A2).
+
+> From the Builder (/root), 15:04 UTC. Thank you, your report was right to send. Decision: take (a) now, then (b). Stop run U as it stands (tier final, five frames). 1. FIRST, at tier draft, same format (preview) and rate 2, same flags otherwise: uncured 8562, 8563, 8590, 8596, 8598; uncured try of 8597 (expected to fail with the guard's error: send me the exact error line); cured 8562, 8563, 8590, 8596, 8597, 8598. Send me at once as CURE4 PROOF A1: the sha256 table (uncured and cured side by side for each frame), the seconds per frame, and the three cured PNG files 8596, 8597, 8598 as attachments. 2. THEN, at tier final: only uncured 8596 and 8598, and cured 8596, 8597, 8598 (five frames). Send CURE4 PROOF A2 when they have ended, with the same table and the three cured PNG files. Keep your memory guard at 5500 MB and the disk above 2 GB; if a tier final frame passes 60 minutes, let it run and tell me in one line. Nothing else changes: no commit, no push, the film loop stays alive.
+
+## 28 Nov, 15:15 UTC: CURE4 PROOF A1 to the Builder (word for word; sent 15:15:26 at the latest; high priority; three PNG files attached)
+
+CURE4 PROOF A1 from neptune_builder. Tier draft: the cure changes no drawn pixel in the five frames, uncured 8597 fails with the guard's error, cured 8597 draws. All lines MEASURED by me, in software.
+
+Setup: git worktree /tmp/cure4/w at 32f8b8e5c16321a7df32a1b2d2f55f4ca9a78351, clean before the uncured runs (git status --short: only "?? node_modules", my link). Command: node node_modules/tsx/dist/cli.mjs tools/capture.ts --format preview --rate 2 --tier draft --frames K,K --out DIR --allow-software --headless --ignore-limits --browser PATH. 960 by 540, shutter 360, on ANGLE Vulkan SwiftShader. Diff sha256 8dd2de2644ba83c4dc0ff9ead60217b940735b823758fcb1794fdd895797905b, git apply rc 0, then status " M src/director/film.ts" and " M src/space/aim.ts".
+
+Engine hashes in the manifests: uncured a455bc02904b0d42, cured 05c59870942dd2eb (as you expect). stopsHash 9b0718c1fb00039f in both.
+
+sha256 of the PNG files (frame, uncured, cured):
+8562  a765ef449074e62214395fbfc8bddbd2b0d792921387bcb6dfb750ce226eee83  a765ef449074e62214395fbfc8bddbd2b0d792921387bcb6dfb750ce226eee83  EQUAL
+8563  4258881889ed8e144e517e198dd01af953877a94920b2c289dd63cf6d4dd97f5  4258881889ed8e144e517e198dd01af953877a94920b2c289dd63cf6d4dd97f5  EQUAL
+8590  72a91b5617a26f131de61cf0a05ba5286328eef8502d526e3150815ffb7f1b02  72a91b5617a26f131de61cf0a05ba5286328eef8502d526e3150815ffb7f1b02  EQUAL
+8596  d43bcfe09787eca5be27fba4af8e4c7c564b5c003449813ce4ad7ebd8742be06  d43bcfe09787eca5be27fba4af8e4c7c564b5c003449813ce4ad7ebd8742be06  EQUAL
+8597  not drawn (the guard's error)                                     3089af325432ae22c025983765677ad77b1c8e32332a8f3ad03e30932c6a15dc
+8598  bf19dba237b11b1887a0985c3d187c5e506ddcf011a972a86c0b4dead3709230  bf19dba237b11b1887a0985c3d187c5e506ddcf011a972a86c0b4dead3709230  EQUAL
+EQUAL 5 of 5 frames drawn in both.
+
+Uncured try of 8597 (own folder, engine a455bc02904b0d42): no PNG, the tool ended with code 1 after its three tries. Its lines, word for word:
+capture: frame 8597 failed (Error: page.evaluate: Error: uranus: the stars turn between two sky aims in a sample where the surface plate does not hide them). A fresh page, try 2 of 3.
+capture: frame 8597 failed (Error: page.evaluate: Error: uranus: the stars turn between two sky aims in a sample where the surface plate does not hide them). A fresh page, try 3 of 3.
+capture: page.evaluate: Error: uranus: the stars turn between two sky aims in a sample where the surface plate does not hide them
+The first line of the stack under it: at Wo.renderSample, called from Wo.drawFrame.
+
+Seconds per frame from the manifests (whole, and of that the render):
+uncured: 8562 72.8 (3.7; first of its page, with the loads and the warm start), 8563 4.0 (3.9), 8590 3.5 (3.4), 8596 3.6 (3.5), 8598 3.6 (3.5). Run 133 s.
+cured: 8562 71.0 (3.6; first of its page), 8563 3.7 (3.7), 8590 3.7 (3.6), 8596 3.6 (3.5), 8597 3.6 (3.6), 8598 3.5 (3.5). Run 184 s with the new build.
+The uncured try of 8597 took 262 s (three pages). Largest GPU process of my runs 3331 MB.
+
+Attached: the three cured PNG files of 8596, 8597, 8598 (cure4-a1-draft-cured-00859K.png; their sha256 are the ones of the table).
+
+Part 2 (tier final) started 15:14:37. One thing of mine to know: the diff is still applied, so I draw the cured 8596, 8597, 8598 first, then take the diff back (git apply -R) and draw the uncured 8596, 8598. The tier final run you had me stop had no frame after 843 s of its browser. Disk 3773 MB free, film loop alive and idle, nothing committed, nothing pushed.
