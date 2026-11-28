@@ -44,6 +44,9 @@ export interface SkyAims {
 }
 
 export const STAR_LEVEL = 0.01
+/** Radians. A turn of the stars between two sky aims of a stop eases in and out, so its first and last samples stand a hair off an aim. Closer than this to either aim the sky counts as
+ *  standing: a star is then less than half a pixel from its place in a picture of 3840 by 2160 with a field of 60 degrees, in the corner too (0.45 of a pixel there, 0.19 in the middle). */
+export const PLATE_REST = 1e-4
 
 export function starShare(plate: { aim: THREE.Quaternion; tan: [number, number]; add: boolean; ring: [number, number, number, number]; edge: number; unfold?: [number, number] }, weight: number, shot: { skyQuaternion: THREE.Quaternion; skyTurn: THREE.Quaternion; camera: { vfov: number } }, frame: THREE.Quaternion, aspect: number): number {
   if (plate.add || !(plate.ring[2] < plate.ring[3] && plate.ring[3] <= 0)) return 1

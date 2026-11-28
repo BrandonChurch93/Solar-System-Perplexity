@@ -1,5 +1,5 @@
 {
- "engineHash": "a455bc02904b0d42",
+ "engineHash": "05c59870942dd2eb",
  "assetsBranch": "handoff-local-render-assets",
  "band": {
   "file": "subtitle-band-uhd-60fps.webm",
@@ -363,7 +363,9 @@
     {
      "capture": 9916,
      "ref": "reference/master-4958.png",
-     "what": "Neptune, flight out (heavy frame), film frame 4958"
+     "what": "Neptune, flight out (heavy frame), film frame 4958",
+     "lookSsim": 0.91,
+     "limitNote": "Own limit, set by the Builder on 2026-11-28 after looking at the picture of the RTX 5080 under Direct3D after the third cure beside the approved film: the same picture. The reference is a frame of the encoded film, and in this fast flight it holds less fine detail than a fresh drawing: the cloud's own drawing at the film's quality scores 36.97 dB and SSIM 0.9207 against it, the RTX 5080 scored 36.84 dB and SSIM 0.9185, and the two drawings agree with each other at 47.15 dB and SSIM 0.9892. Before the third cure the RTX 5080 scored SSIM 0.9051 here, which this limit still refuses. The general limits are 34 dB and SSIM 0.93; the 34 dB hold for this frame as before."
     }
    ]
   },

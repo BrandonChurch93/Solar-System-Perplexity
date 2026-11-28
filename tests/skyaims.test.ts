@@ -4,7 +4,7 @@ import { config } from '../src/config'
 import type { Shot } from '../src/core/types'
 import { FilmDirector } from '../src/director/film'
 import { plans } from '../src/director/plans'
-import { aimAt, STAR_LEVEL, starShare } from '../src/space/aim'
+import { aimAt, PLATE_REST, STAR_LEVEL, starShare } from '../src/space/aim'
 
 const SECOND: [number, number, number] = [50, -15, 50]
 const deg = (a: THREE.Quaternion, b: THREE.Quaternion): number => THREE.MathUtils.radToDeg(a.clone().normalize().angleTo(b.clone().normalize()))
@@ -174,4 +174,64 @@ describe('the share of the stars a plate leaves in the frame', () => {
   it('the level under which the stars may turn is one percent', () => {
     expect(STAR_LEVEL).toBe(0.01)
   })
+})
+
+describe('a turn between two sky aims counts as standing a hair off an aim', () => {
+  const film = new FilmDirector(plans)
+  const ids = Object.keys(film.sky.dives)
+  const rad = (a: THREE.Quaternion, b: THREE.Quaternion): number => a.clone().normalize().angleTo(b.clone().normalize())
+
+  it('the film has a stop with two sky aims', () => {
+    expect(ids.length).toBeGreaterThan(0)
+  })
+
+  for (const id of ids) {
+    const d = film.sky.dives[id]!
+    const to = film.sky.patches[id]!.terrain
+    const first = Math.round(d.from * config.fps)
+    const end = Math.round(d.to * config.fps)
+    const at = (f: number): Shot => film.shotAt(Math.floor(f), f / config.fps)
+    const left = (f: number): number => Math.min(rad(at(f).skyPlate!.aim, d.aim), rad(at(f).skyPlate!.aim, to))
+
+    it(id + ': each middle of a shutter, at 30 and at 60 frames a second, is judged by what is left of the turn', () => {
+      // The shutter of a film frame is open for its first half, so its middle is a quarter in; at 60 frames a second the middles are a quarter and three quarters in.
+      let turning = 0
+      for (let f = first - 2; f <= end + 2; f++) {
+        for (const part of [0.25, 0.75]) {
+          const p = at(f + part).skyPlate!
+          expect(p.turning).toBe(left(f + part) > PLATE_REST)
+          if (p.turning) turning++
+        }
+      }
+      expect(turning).toBe((end - first) * 2 - 2)
+    })
+
+    it(id + ': the last middle at 60 frames a second stands, the one before it turns, and so at the start', () => {
+      expect(left(end - 0.25)).toBeGreaterThan(0)
+      expect(left(end - 0.25)).toBeLessThan(PLATE_REST / 2)
+      expect(at(end - 0.25).skyPlate!.turning).toBe(false)
+      expect(left(end - 0.75)).toBeGreaterThan(PLATE_REST * 10)
+      expect(at(end - 0.75).skyPlate!.turning).toBe(true)
+      expect(at(first + 0.25).skyPlate!.turning).toBe(false)
+      expect(at(first + 0.75).skyPlate!.turning).toBe(true)
+      expect(at(first - 0.25).skyPlate!.turning).toBe(false)
+      expect(at(end + 0.25).skyPlate!.turning).toBe(false)
+    })
+
+    it(id + ': the aim itself is what it was: the turn eases from the first aim to the second over the named frames', () => {
+      const whole = rad(d.aim, to)
+      for (const f of [first + 0.25, first + 4.75, (first + end) / 2, end - 4.75, end - 0.25]) {
+        const x = (f - first) / (end - first)
+        const k = x * x * x * (x * (x * 6 - 15) + 10)
+        expect(rad(at(f).skyPlate!.aim, d.aim)).toBeCloseTo(k * whole, 6)
+      }
+    })
+
+    it(id + ': a star moves less than half a pixel of a picture of 3840 by 2160 inside the standing band, in the corner too', () => {
+      const t = Math.tan(THREE.MathUtils.degToRad(at(end - 0.25).camera.vfov) / 2)
+      const corner = (2160 / 2 / t) * (1 + t * t * (1 + (3840 / 2160) ** 2))
+      expect(PLATE_REST * corner).toBeLessThan(0.5)
+      expect(left(end - 0.25) * corner).toBeLessThan(0.25)
+    })
+  }
 })

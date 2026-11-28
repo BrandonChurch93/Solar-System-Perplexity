@@ -74,7 +74,7 @@ node node_modules/tsx/dist/cli.mjs tools/capture-check.ts --expect-gpu "RTX 5080
 - `--angle` is an allowed flag of the test and of the render (`--angle d3d11`, `--angle gl`, `--angle vulkan`). The render always gets exactly the flags of the test that passed.
 - The test now empties its own draw folders (`out/work/capture-check/preview`, `master` and `uhd`) before it draws. Frames of an earlier test, drawn under another backend or before a cure, can no longer be measured as if they were new. Never pass `--keep-frames` to the test here: with it the verdict cannot be PASS.
 - The first test after a cure builds the film's page again, which takes a minute or two. The whole test took you about 8 minutes under Direct3D 11.
-- The engine hash stays `a455bc02904b0d42`. All three cures lie in the code of stops (the first in Neptune and Saturn, the second and the third in Neptune alone), and that hash leaves the stops out.
+- The engine hash is now `05c59870942dd2eb`, and the test expects it. The fourth cure lies in the engine (`src/space/aim.ts` and `src/director/film.ts`), outside the code of the stops. Until that cure the hash was `a455bc02904b0d42`: the first three cures lie in the code of stops (the first in Neptune and Saturn, the second and the third in Neptune alone), and that hash leaves the stops out.
 
 ### W5. The verdict is not PASS
 
@@ -89,14 +89,17 @@ Then go on with the watch (W2) if you have that order. Without it, tell Brandon 
 
 ### W6. The verdict is PASS: the render starts at once
 
-Start the render of A5 as a background task, with the `--angle` flag of the test if the test that passed had one:
+After the fourth cure the render is the rest of the film, in the folder that holds the film already. Start it as a background task in the same folder, with `--mixed`, and with the `--angle` flag of the test if the test that passed had one (yours had none):
 
 ```
-node node_modules/tsx/dist/cli.mjs tools/capture.ts --format uhd --rate 2 --tier final --expect-gpu "RTX 5080" >> render-uhd.log 2>&1
+node node_modules/tsx/dist/cli.mjs tools/capture.ts --format uhd --rate 2 --tier final --expect-gpu "RTX 5080" --mixed >> render-uhd.log 2>&1
 ```
 
-- The time. Your own test measured 6.3 seconds a frame in the mean under Direct3D 11 and 37.2 seconds for the slowest frame, which makes 15 to 18.9 hours for the 10,800 frames (STATED by you from the test of 2026-11-27). The Builder's earlier guess of 3 to 5 hours was wrong; plan with your number. The test's report now lets up to 30 hours pass. Above that the verdict is LOOK, because something else then uses the card.
-- The folder. The render writes into `out/work/capture/uhd-r2-final`. If that folder holds frames from before this cure, or frames drawn under another backend, the capture tool now stops at once and says so. Then move the old folder aside without deleting it (`mv out/work/capture/uhd-r2-final "out/work/capture/uhd-r2-final-old-$(date +%H%M%S)"`) and start the same command again. Do not pass `--mixed`.
+- Why `--mixed`, this once. The fourth cure changed the engine hash, and the `manifest.json` of the folder records the old one. Without the flag the capture tool stops with "holds frames of another state of the film". The flag is right here because the cure changes no drawn pixel (see "What the fourth cure changed"). Do not move the folder aside and remove nothing in it.
+- What the command does (STATED from the code, not run here on a folder like yours): it takes parts 1 to 14 as whole, takes the PNG files 8400 to 8596 and 8598 to 10799 as whole, draws every frame that is missing (8597, and any frame your last run left out), encodes parts 15 to 18 at their own bounds and joins the film. Its last line then starts with `capture: the film is`.
+- The time. Only what is missing is drawn, so the drawing takes seconds to minutes; the encoding of four parts and the join come on top. For a whole film your own test measured 6.3 seconds a frame in the mean under Direct3D 11 and 37.2 seconds for the slowest frame, and the report of the test lets up to 30 hours pass before it says LOOK.
+- If the tool stops and names anything other than a frame it could not draw, move and delete nothing. Push the last 40 lines of `render-uhd.log` to the branch `local-render-report` and go on with the watch (W2).
+- A render that starts from nothing (another machine, or after the Builder has said that frames must go) uses the same command without `--mixed`, in an empty folder. If the folder then holds frames from before a cure of a stop, or frames drawn under another backend, the capture tool stops at once and says so. Then move the old folder aside without deleting it (`mv out/work/capture/uhd-r2-final "out/work/capture/uhd-r2-final-old-$(date +%H%M%S)"`) and start again.
 - The note. As soon as the render runs, push `handoff/reports/windows-rtx5080/render-started.md` to the branch `local-render-report` (from the second clone of W7): the time, the commit, the graphics name, the flags of the render and the hours the report estimates. Push `REPORT.md`, `report.json` and the pictures of the Neptune and Sun frames with it, named as in W5. The Builder then knows that a render runs and sends no cure into it.
 
 ### W7. While the render runs
@@ -116,6 +119,24 @@ node node_modules/tsx/dist/cli.mjs tools/capture-finish.ts >> finish.log 2>&1
 
 Its last line must be `FINISH: PASS`. If it names a missing part, start the render command again (it draws only what is missing), then the finish again. If it names wrong frames, stop and report on the branch.
 
+The 4K film is the film Brandon uses as his showcase. His words of 7:58 AM Mountain Time on 2026-11-28: "make sure the 4k 60 is the one that shared with me so I can download and use as the showcase the 1080p is not needed". So the 4K film waits for nothing else:
+
+- The finish writes the 4K film first. It is whole and checked when `finish.log` holds the line `capture-finish: Solar System Fly-Through - Without Prompt 4K 60 fps - 3840x2160.mp4` (the line without the word `writing`), under it the line with its size and the line with its sha256, and no line with `WRONG:` under those. Tell Brandon then, at once and in one short message, that the 4K film is ready, with its full path on this PC and its size. Do not wait for the second film to say so.
+- Let the finish run on to `FINISH: PASS` all the same. Its second film (1920 by 1080, from the 4K picture) is no longer needed by Brandon. It costs minutes, and the Builder uses it for the review page.
+- If `gh auth status` shows that Brandon has signed in, upload the 4K film first and alone, as a background task, also while the finish still writes the second film:
+
+```
+gh release create local-render-4k60 --title "Local render 4K 60 fps" --notes "Drawn on Brandon's machine. See finish-report.json." "out/release/Solar System Fly-Through - Without Prompt 4K 60 fps - 3840x2160.mp4" >> upload.log 2>&1
+```
+
+- When that upload and the finish have both ended, add the other five files to the same release:
+
+```
+gh release upload local-render-4k60 "out/release/Solar System Fly-Through - Without Prompt 60 fps from the 4K picture - 1920x1080.mp4" out/release/finish-report.json out/work/capture/uhd-r2-final/manifest.json out/work/capture-check/REPORT.md out/work/capture-check/report.json >> upload.log 2>&1
+```
+
+- If `gh` answers that the release or the tag exists already, put `-2` behind `local-render-4k60` in both commands.
+
 `gh` is not signed in on this PC, and only Brandon can sign it in, with `gh auth login` in a terminal of his own. So at the end, without `gh`: leave the six files where they are, write their full paths into the log, push the log to the branch, and do not try another way to send the films. The six files:
 
 - `out/release/Solar System Fly-Through - Without Prompt 4K 60 fps - 3840x2160.mp4`
@@ -125,7 +146,7 @@ Its last line must be `FINISH: PASS`. If it names a missing part, start the rend
 - `out/work/capture-check/REPORT.md`
 - `out/work/capture-check/report.json`
 
-Brandon uploads them with the command of A6 when he is back. Only if `gh auth status` shows that he has signed in meanwhile, run the upload of A6 yourself and add the address of the release to the log.
+If `gh` is still not signed in when the finish has ended, name both ways to Brandon in your message, and either is enough. He runs `gh auth login` in a terminal of his own and tells you to upload; then run the two commands above and add the address of the release to the log. Or he opens `https://github.com/BrandonChurch93/Solar-System-Perplexity/releases/new` in his browser, types the tag `local-render-4k60`, drags the 4K film into the page and publishes it. A file of a release may have up to 2 GB (STATED by GitHub's documentation, not tried here with a file of this size), and the finish keeps the 4K film under that. The Builder fetches the film from the release, checks it and attaches it in Brandon's chat.
 
 The log is `handoff/reports/windows-rtx5080/local-render-log.md` on the branch `local-render-report`. It holds: the commit; the graphics name; the start and end time of the test, the render and the finish, and the hours in all; the seconds per frame; every stop and restart with its reason; the last 40 lines of `render-uhd.log`; the whole of `finish.log`; the full text of `out/release/finish-report.json`; the full paths of the six files with their sizes; the free disk.
 
@@ -138,7 +159,7 @@ Then set sleep and the display timer back to the old values (A6) and tell Brando
 - Saturn at 4K, single teal pixels on ring strands. Cause and cure are MEASURED in the cloud: 630 faulty pixels in a 4K test frame before, none after. At 1920 by 1080 and below nothing changes.
 - The approved picture stays as it is: MEASURED in the cloud, the cured code draws the Neptune frames 9480 and 9720 bit for bit as the approved code does.
 - The Sun frames have their own limit in the test. Master 180 and 396 and uhd 396 pass from 30.5 dB and SSIM 0.90 on, where every other frame needs 34 dB and 0.93. You measured 32.57, 31.49 and 31.68 dB there and judged them "same picture". The Builder looked at your pictures and agrees: the same Sun at the same brightness, with only its fine moving grain falling differently on a graphics card. This limit is the Builder's judgement. It is shown to Brandon, who can still say no.
-- The capture tool has two new guards. It stops when its folder holds frames drawn before a change to the code of a stop, and when the folder holds frames drawn under another graphics name. Both name `--mixed` as the way around them; do not use it on this run.
+- The capture tool has two new guards. It stops when its folder holds frames drawn before a change to the code of a stop, and when the folder holds frames drawn under another graphics name. Both name `--mixed` as the way around them; do not use it on this run. The run after the fourth cure is the one exception (W6).
 - No render had started when this commit was made (your message of 9:50 PM Mountain Time on 2026-11-27). Should frames of a render from before this commit exist all the same, do not continue that render: its Saturn and Neptune frames are faulty and the others are good. Report it on the branch. The Builder then names the parts to draw again, and the finished parts of the other stops are kept.
 
 ### What the second cure changed (the CURE commit of the night of 2026-11-27 to 28, Mountain Time), and what only your test can prove
@@ -176,6 +197,18 @@ Your test of the second cure (commit `c980c36`, 12:01 AM Mountain Time) ended wi
 - The one line is a fault of the test, not of your card's picture. MEASURED by the Builder at 1:27 AM: the cloud's software renderer drew capture frame 9916 at the film's quality (tier final), and that drawing scores 36.97 dB and SSIM 0.9207 against the same reference frame, so it would fail the line too. Your frame of the third cure agrees with that drawing at 47.15 dB and SSIM 0.9892. The reference frame is a frame of the encoded film, and in this fast flight it holds less fine detail than either drawing.
 - So the limit of SSIM 0.93 is too tight for this one frame. Nothing changes while the render runs. The next CURE commit will set this frame's limit from the measurement, and the Builder shows the frames to Brandon so that he can say no.
 - The commit that brought this note does not start with CURE. Do not pull it during the render, and do not test because of it.
+
+### What the fourth cure changed (the CURE commit of the morning of 2026-11-28, Mountain Time), and what only your machine can prove
+
+- Capture frame 8597, which your render refused three times with "the stars turn between two sky aims in a sample where the surface plate does not hide them". The cause is MEASURED in the cloud. Uranus is the only stop of the film whose sky turns from one aim to a second one (film frames 4281 to 4299, 103.776 degrees). The guard called the sky "turning" at every moment strictly inside that window. The middle of the shutter of capture frame 8597 lies at film time 4298.75, where 0.0000475 radians of the turn are left: 0.09 of a pixel in the middle of a picture of 3840 by 2160 and 0.21 in its corner. The stars already show there, so the guard stopped a frame whose picture was right.
+- The cure. `src/space/aim.ts` has a new constant `PLATE_REST` of 0.0001 radians (0.19 of a pixel in the middle of a picture of 3840 by 2160, 0.45 in its corner), and `src/director/film.ts` calls a sample "turning" only while more than that is left to the nearer of the two aims. A new test walks every shutter middle of the window at 30 and at 60 frames a second: exactly two samples change from "turning" to "standing", film time 4281.25 (capture frame 8562) and film time 4298.75 (capture frame 8597).
+- The cure changes no drawn pixel. MEASURED by reading the code: the flag is read in one place, `src/core/engine.ts` line 364, and it feeds only the guard that throws the error (lines 386 and 390). No shader and no camera reads it. So the frames you drew before the cure and the frames after it are one film, and that is why `--mixed` is right in W6.
+- MEASURED in the cloud on a drawn frame: the cloud's own film of 1920 by 1080 at 60 frames a second had the same frame open, since it is the same moment of the film. Drawn with the cure it sits evenly between its neighbours: the mean step from frame to frame is 3.46 gray levels into it and 3.43 out of it, and 3.43 and 3.46 for the two steps after it.
+- Further draws run in the cloud: capture frames next to the turn, with and without the cure, compared file by file. Their result follows in a note whose commit does not start with CURE. Nothing waits for it.
+- The engine hash changed from `a455bc02904b0d42` to `05c59870942dd2eb`, because the two files lie outside the code of the stops. `handoff/local-render/facts.json` carries the new hash, so the test (W4) and the finish (W8) expect it. The hash of the stops did not change.
+- The one line of your last test has its own limit now, as announced above. Master 9916 passes from SSIM 0.91 on; its 34 dB hold as before. You measured 36.84 dB and SSIM 0.9185 there, and the cloud's own drawing at the film's quality scores 36.97 dB and 0.9207 against the same reference. Before the third cure you measured 0.9051, which this limit still refuses. The uhd line of the same frame keeps the general limit: you measured 0.9330 there, and your numbers repeat from test to test (MEASURED on your reports of the second and the third cure: of the 35 lines that the third cure did not touch, 31 are equal to six decimals and 4 differ by less than 0.00001 dB). This limit is the Builder's judgement. Brandon has the pictures, and he can say no.
+- What only your machine can prove: that the test ends with `VERDICT: PASS` under Direct3D 11 with these changes, and that 8597 draws. As proof and not as a condition, the Builder asks for capture frames 8596, 8597 and 8598 cut out of the joined film as three PNG files at full size, pushed to `handoff/reports/windows-rtx5080/full/`.
+- What happens next is W3, W4 and W6 as they stand above: bring the clone to `main`, run the test, and on `VERDICT: PASS` start the command of W6 with `--mixed` in the same folder. Then W8, where the 4K film goes to Brandon first.
 
 ## The MacBook Pro run: the whole film, nobody waiting
 
@@ -388,7 +421,7 @@ A Chrome window opens and closes several times. Leave it alone and do not minimi
 What the test does:
 
 1. It reads the machine and stops inside WSL.
-2. It proves that the code is the approved build (engine hash `a455bc02904b0d42`) and fetches the large handoff files (the subtitle strips, the sound, the reference frames) from the branch `handoff-local-render-assets`, each proved by size and sha256.
+2. It proves that the code is the approved build (engine hash `05c59870942dd2eb` since the fourth cure, `a455bc02904b0d42` before it) and fetches the large handoff files (the subtitle strips, the sound, the reference frames) from the branch `handoff-local-render-assets`, each proved by size and sha256.
 3. It proves that ffmpeg can encode with libx264 and can read the see through subtitle strip.
 4. It draws 6 small frames, 24 frames at 1920 by 1080 and 13 frames at 3840 by 2160 with the film's own capture tool.
 5. It compares every frame with the same frame of the approved film, writes side by side pictures, and works out the hours and the disk the whole film needs.
@@ -548,7 +581,7 @@ MEASURED means the Builder ran it and read the result. STATED means worked out o
 
 MEASURED, in the cloud, on Linux, drawn in software:
 
-- The picture code of this commit is the approved build: engine hash `a455bc02904b0d42`. The test stops if your clone has another one.
+- The picture code of this commit is the approved build with its four cures: engine hash `05c59870942dd2eb`. It was `a455bc02904b0d42` until the fourth cure, which changes no drawn pixel. The test stops if your clone has another one.
 - The capture tool at twice the frame rate draws the approved film's frames plus one new frame between each pair: capture frame 2k is film frame k. Proved on proof frames and on the parts of the cloud 60 fps film that are back.
 - One 4K frame of the film was drawn in the cloud, in software, by the capture tool (capture frame 3480: Earth, whole view, film frame 1740): against the approved film it gives 38.06 dB PSNR and SSIM 0.967 after scaling down, and at full size it holds more detail than the approved film scaled up twice (clouds, coasts, city lights, stars as finer points). That is one frame of one stop.
 - The subtitle strip equals the approved subtitles: 54.6 to 62.1 dB PSNR against the approved subtitle picture on 15 frames of five cues of the finished 4K strip, and outside the strip the picture is left bit for bit (16 of 16 frames). The strip for the 1920 by 1080 run gives 53.8 to 61.6 dB on the same frames and leaves the picture outside it bit for bit as well.
