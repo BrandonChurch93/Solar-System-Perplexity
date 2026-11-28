@@ -23,7 +23,7 @@ One unbroken flight from the Sun to Neptune, drawn frame by frame in a browser.
 | Number | Label | Where it comes from |
 |---|---|---|
 | 9 | worlds, each seen whole and from just above its surface | `config/showcase.json` (stops) |
-| 5,400 | frames in the three minute film, thirty for each second | `review/index.html` and `config/showcase.json` (film) |
+| 5,400 | frames in the three minute film, thirty for each second | `config/showcase.json` (film) |
 | 19 | spoken lines, each word shown at the moment it is said | `src/subs/cues.json` |
 | 60 | scored review rounds | `scorecards/` (round-001 to round-060) |
 
@@ -64,6 +64,7 @@ A narration of nineteen lines runs over one piece of music. Each word comes onto
 | Solar System Fly-Through - Portfolio Screenshot - 1600x800.webp | Saturn and its rings seen from above the ring plane, with the shadow of the planet across the rings and stars behind. | Saturn, whole: the first frame of the card loop. |
 | Solar System Fly-Through - Portfolio Looping Video - 1600x800.mp4 | Saturn turns slowly inside its rings while the camera drifts a short way and comes back. | Eight seconds of the Saturn hold, eased out and back. |
 | Solar System Fly-Through - Poster - 1920x1080.webp | Saturn fills the frame with its rings tilted toward the camera and a small moon above. | Saturn, held whole, shown before the film plays. |
+| Solar System Fly-Through - Portfolio Video - 1920x1080.mp4 | The whole film: a three minute flight past nine worlds, from the surface of the Sun to the far side of Neptune, with narration, music and each word on screen as it is spoken. | The film, three minutes, with its sound and its subtitles. |
 | Solar System Fly-Through - Portfolio Still 01 - Sun whole view - 1920x1080.webp | The whole Sun as a granulated orange sphere with dark spots, a ragged corona and loops of plasma at its edge. | The Sun, whole, as the flight begins to pull away. |
 | Solar System Fly-Through - Portfolio Still 02 - Earth whole view - 1920x1080.webp | Earth from space with the Americas under swirls of cloud, a green aurora on its upper edge and the Moon small beyond it. | Earth, whole, with its aurora and the Moon beyond. |
 | Solar System Fly-Through - Portfolio Still 03 - Mars surface view - 1920x1080.webp | A low flight over a canyon system on Mars, with layered cliffs in rust and shadow under a dusty horizon. | Mars from just above its canyons, in dusty light. |
