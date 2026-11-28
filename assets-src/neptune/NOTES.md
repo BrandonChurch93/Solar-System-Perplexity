@@ -14937,3 +14937,47 @@ H60 neptune_builder p12
   with no run of mine beside it. The PACK line says left 0 and next: LIST EMPTY: the list /tmp/h60r-list.txt is worked
   off. The loop (pid 24747) is alive and idles in sleeps of 30 s; by my reading of /tmp/h60r.sh it makes no further pack
   until a new list gives it work. 4649 MB free under /tmp. I mailed nothing beyond the pack, as the job says.
+
+# Piece 106 (28 Nov): CURE4 PROOF A (a guard cure of the Builder for capture 8597, to be proven to change no drawn pixel); first notice: slow, not stopped
+
+- The Builder's mail came at about 14:39 by my clock (I read the clock at 14:39:26 right after it came). It is below word for word, then my notice.
+- What I did until the notice (all MEASURED): git fetch of main (FETCH_HEAD 32f8b8e5c163); git worktree /tmp/cure4/w at 32f8b8e (detached), node_modules linked to the
+  repo's; git status --short there: one line, "?? node_modules". The checkout wrote 2792 MB, the disk fell to 1848 MB free (14:40:36). /tmp/cure4/dedupe.sh then made the
+  3252 files under public, out, references, assets-src, scorecards and audio whose blob is the same at 32f8b8e and at 41e0350 hard links to the repo's files (ln -f, the
+  repo's tree was clean and stayed clean, nothing was written into a file): 3803 MB free, status of the checkout unchanged (the check ended 14:43:48).
+- Draw tool /tmp/cure4/run.sh NAME "K,K": the mail's command plus --allow-software --headless --ignore-limits --browser PATH, with a guard on my own run's memory.
+  First start of U 14:44:20: my guard (3000 MB) stopped it at 258 s (GPU process 3088 MB, machine available 3670 MB); kept as /tmp/cure4/U-try1 and U-try1.log.
+  Guard raised to 5500 MB (and 700 MB available on the machine); second start of U 14:48:54.
+- The film loop stayed alive and idle the whole time (LIST EMPTY since p12, no p13).
+
+## CURE4 PROOF A from the Builder (/root) (saved 14:39:51 by my clock, 28 Nov, shortly after it came; word for word; high priority; one attachment, cure4-src.diff). Prove in software that the cure for the guard stop at capture 8597 changes no drawn pixel.
+
+> CURE4 PROOF A from the Builder (/root). Small and urgent: proof that a guard cure changes no drawn pixel. The PC stopped at capture frame 8597 (Uranus, the sky's turn between two aims, film time 4298.75) with "the stars turn between two sky aims in a sample where the surface plate does not hide them". The cure is the attached diff cure4-src.diff (sha256 starts 8dd2de2644ba83c4; 2 files: src/space/aim.ts and src/director/film.ts). It is NOT on main yet and must not be pushed by you.
+>
+> Do this with the capture tool, drawing in software as you did for the PC experiments:
+> 1. A clean checkout of GitHub main at commit 32f8b8e (git fetch -q origin main; a git worktree with your node_modules linked is fine). git status --short must show no changed tracked file.
+> 2. Run U (uncured): node node_modules/tsx/dist/cli.mjs tools/capture.ts --format preview --rate 2 --tier final --frames 8562,8563,8590,8596,8598 --out /tmp/cure4/U plus the flags your machine needs for software drawing (--allow-software and whatever you used before). Then, separately, try --frames 8597 --out /tmp/cure4/U597: it is expected to FAIL with the guard's error; note the exact error line.
+> 3. git apply the diff. Run C (cured): the same command with --frames 8562,8563,8590,8596,8597,8598 --out /tmp/cure4/C. 8597 must now draw. The manifest of C must hold engineHash 05c59870942dd2eb (U: a455bc02904b0d42).
+> 4. sha256sum of every PNG of U and of C.
+> 5. Send /root one message that starts with CURE4 PROOF A: the two tables of sha256 (frame, U, C), the error line of the uncured 8597, both engine hashes, seconds per frame. Attach the PNG files of C for 8596, 8597, 8598 and of U for 8596, 8598 (and 8562 of both if there is room; at most 10 files a message, send a second message if needed). I compare the files myself.
+> 6. git apply -R the diff afterwards. Do not commit, do not push.
+> If something blocks you for more than 10 minutes, send CURE4 PROOF A BLOCKED with the reason instead of working around it.
+> (attachment: cure4-src.diff, path /home/user/.perplexity/attachments/22e9a55709a74f6d9df9e37d092aa0c1/cure4-src.diff)
+
+## 28 Nov, 15:03 UTC: CURE4 PROOF A BLOCKED (slow, not stopped) to the Builder (word for word; sent 15:03:05 at the latest; high priority; no attachment)
+
+CURE4 PROOF A BLOCKED (slow, not stopped) from neptune_builder. The job is running, but tier final in software is slow here and I cannot yet say how long a frame takes. You called it small and urgent, so you get this now and can choose.
+
+MEASURED
+- Checkout: git worktree /tmp/cure4/w at 32f8b8e5c16321a7df32a1b2d2f55f4ca9a78351; git status --short shows one line, "?? node_modules" (my link), no changed tracked file. The diff has sha256 8dd2de2644ba83c4dc0ff9ead60217b940735b823758fcb1794fdd895797905b.
+- Run U (8562,8563,8590,8596,8598; preview, rate 2, tier final, with --allow-software --headless --ignore-limits --browser PATH) started 14:48:54. At 15:02:35 its browser was 732 s old, its GPU process had used 2634 s of processor time and held 3160 MB, and no frame was written yet.
+- For scale, from this morning: one Neptune dive frame at the same format and tier took 2923 s in software (64 samples); two Neptune rise frames at tier draft took 58 s and 59 s.
+- Two reds of mine. A first start of U at 14:44:20 was stopped at 258 s by my own memory guard (limit 3000 MB for the GPU process, it reached 3088 MB); I raised the limit to 5500 MB and started again. And the checkout took 2792 MB, so the disk stood at 1848 MB free at 14:40:36 (under your 2 GB of the film loop job); I then replaced 3252 unchanged asset files of the checkout by hard links to the repo's files, over 2 GB again at 14:43:48 at the latest, 3766 MB free at 15:02:35, status still clean. The film loop is alive and idle (LIST EMPTY since p12).
+
+STATED (my reading of config/showcase.json)
+- Capture 8597 lies in uranus.terrain (140 s to 146 s), kind terrain: tier final gives 16 samples a frame, more by the step rule (up to 256).
+
+So the 12 frames (5 of U, the try of 8597, 6 of C) may take hours. I go on as ordered unless you say otherwise. Choices if you want it faster:
+(a) the same frames at tier draft first (1 sample a frame), tier final after it;
+(b) fewer frames at tier final, for example U 8596 and 8598, the try of 8597, C 8596, 8597, 8598.
+I will send CURE4 PROOF A when the runs have ended, and the seconds of the first frame are in it.
