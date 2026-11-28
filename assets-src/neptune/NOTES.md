@@ -14924,3 +14924,16 @@ H60 neptune_builder p11
   s encode 1.7 s". Delivered true.  The span 3076-3083 ran 4241 s by the T lines of the .txt (1795866632 to 1795870873),
   beside my Neptune runs for LONGFRAME and VSTRIP P3. The next part, jupiter.terrain 3084-3089, was started by the loop
   at 13:01:12 (pid 20616); 4651 MB free under /tmp. No browser of mine is running.
+
+## 28 Nov, 13:33 UTC: H60 pack p12 to the Builder (word for word; sent 13:33:21 at the latest; high priority; attached /tmp/h60-neptune_builder-p12.tar and /tmp/h60-neptune_builder-p12.txt; nothing else in it)
+
+H60 neptune_builder p12
+
+- The tar: 399360 bytes, sha256 ceabb7c1458a2f1311d205d9a3eec66c03f3b388fbbfae7a54864aa332bf9193; it holds
+  jupiter.terrain.span3084-3089.mp4 (386243 bytes), each with its .json, and h60r-state.txt. The first line of the .txt
+  is 0; its PACK line: "PACK neptune_builder p12 13:33:11 chunks 1 left 0 failed 0 next: LIST EMPTY list: #
+  neptune_builder v1". The last wrote line of the log: "wrote jupiter.terrain.part000.mp4 frames 3084-3089 render 1903 s
+  encode 1.5 s". Delivered true.  The span 3084-3089 ran 1918 s by the T lines of the .txt (1795870873 to 1795872791),
+  with no run of mine beside it. The PACK line says left 0 and next: LIST EMPTY: the list /tmp/h60r-list.txt is worked
+  off. The loop (pid 24747) is alive and idles in sleeps of 30 s; by my reading of /tmp/h60r.sh it makes no further pack
+  until a new list gives it work. 4649 MB free under /tmp. I mailed nothing beyond the pack, as the job says.
