@@ -1,0 +1,241 @@
+diff --git a/src/core/barrier.ts b/src/core/barrier.ts
+new file mode 100644
+index 0000000..fb8ba9a
+--- /dev/null
++++ b/src/core/barrier.ts
+@@ -0,0 +1,15 @@
++// A product that a compiler may not fuse into the sum after it.
++// cureBar(x) passes x through an xor with uCureZero, a uniform nothing sets (WebGL gives it 0), so the value
++// comes out unchanged but no compiler can know that: the multiply feeding it stays a rounded float32 product
++// and cannot become a fused multiply add. The guard lets every chunk that needs it include it.
++export const BARRIER_GLSL = /* glsl */ `
++#ifndef CURE_BARRIER
++#define CURE_BARRIER
++uniform highp uint uCureZero;
++float cureBar(float x) { return uintBitsToFloat(floatBitsToUint(x) ^ uCureZero); }
++vec2 cureBar(vec2 x) { return uintBitsToFloat(floatBitsToUint(x) ^ uvec2(uCureZero)); }
++vec3 cureBar(vec3 x) { return uintBitsToFloat(floatBitsToUint(x) ^ uvec3(uCureZero)); }
++vec4 cureBar(vec4 x) { return uintBitsToFloat(floatBitsToUint(x) ^ uvec4(uCureZero)); }
++float cureDot(vec3 a, vec3 b) { return (cureBar(a.x * b.x) + cureBar(a.y * b.y)) + cureBar(a.z * b.z); }
++#endif
++`
+diff --git a/src/space/farsun/shader.ts b/src/space/farsun/shader.ts
+index 63a1830..965b7e1 100644
+--- a/src/space/farsun/shader.ts
++++ b/src/space/farsun/shader.ts
+@@ -2,6 +2,7 @@ import { INVERSE_FILMIC_GLSL } from '../../post/chain'
+ import { GRADE_GLSL } from '../../stops/sun/grade'
+ import { NOISE_GLSL } from '../../terrain/relief'
+ import look from './look.json'
++import { BARRIER_GLSL } from '../../core/barrier'
+ 
+ export const MAX_LOOPS = Math.max(look.loops.length, 1)
+ export const MAX_LOBES = Math.max(look.fringe.lobes.length, 1)
+@@ -193,10 +194,11 @@ vec2 mapUv(vec3 d) {
+ float lumAt(vec3 d, float lod) {
+   return dot(textureLod(uMap, mapUv(d), lod).rgb, vec3(0.3, 0.5, 0.2));
+ }
++${BARRIER_GLSL}
+ vec3 hash3(vec3 p) {
+-  p = fract(p * vec3(0.1031, 0.1030, 0.0973));
+-  p += dot(p, p.yxz + 33.33);
+-  return fract((p.xxy + p.yxx) * p.zyx);
++  p = fract(cureBar(p * vec3(0.1031, 0.1030, 0.0973)));
++  p += cureDot(p, p.yxz + 33.33);
++  return fract(cureBar((p.xxy + p.yxx) * p.zyx));
+ }
+ vec2 cells(vec3 x, float seed) {
+   vec3 i = floor(x);
+@@ -319,9 +321,9 @@ float loopGas(vec3 q, int i, float soft, out float heat) {
+   return sum;
+ }
+ float gasHash(vec2 p) {
+-  vec3 p3 = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973));
+-  p3 += dot(p3, p3.yzx + 33.33);
+-  return fract((p3.x + p3.y) * p3.z);
++  vec3 p3 = fract(cureBar(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973)));
++  p3 += cureDot(p3, p3.yzx + 33.33);
++  return fract(cureBar((p3.x + p3.y) * p3.z));
+ }
+ float gasCells(vec2 p, float wrap) {
+   vec2 i = floor(p);
+@@ -482,7 +484,7 @@ void main() {
+     float dt = max(s1 - s0, 0.0) / float(steps);
+     float sum = 0.0;
+     vec3 cell = floor(spinY(normalize(ro + rd * (-b)), uSpin) * 2048.0);
+-    float offset = fract(sin(dot(cell, vec3(12.9898, 78.233, 37.719))) * 43758.5453);
++    float offset = fract(sin(cureDot(cell, vec3(12.9898, 78.233, 37.719))) * 43758.5453);
+     for (int i = 0; i < steps; i++) {
+       vec3 q = ro + rd * (s0 + (float(i) + offset) * dt);
+       float r = length(q);
+@@ -592,7 +594,7 @@ void main() {
+     int steps = int(uKnotLight.w);
+     float dt = 2.0 * halfK / float(steps);
+     vec3 cell = floor(spinY(normalize(ro + rd * (-b)), uSpin) * 2048.0);
+-    float offset = fract(sin(dot(cell, vec3(12.9898, 78.233, 37.719))) * 43758.5453);
++    float offset = fract(sin(cureDot(cell, vec3(12.9898, 78.233, 37.719))) * 43758.5453);
+     vec4 by = uKnotRay[n];
+     vec3 axisAt = spinY(uKnotAxis[n].xyz, -uSpin);
+     float sum = 0.0;
+diff --git a/src/stops/sun/convect.ts b/src/stops/sun/convect.ts
+index aea2f62..ad5ff87 100644
+--- a/src/stops/sun/convect.ts
++++ b/src/stops/sun/convect.ts
+@@ -8,6 +8,7 @@ import data from './convect.json'
+ import place from './place.json'
+ import { fullSize } from './texels'
+ import { formatUniform } from './format'
++import { BARRIER_GLSL } from '../../core/barrier'
+ 
+ /**
+  * The close ground of the Sun as a convecting surface made by functions of a ground point and of time. No picture
+@@ -70,10 +71,11 @@ uniform vec4 uCvSpotMore;
+ uniform vec4 uCvStream;
+ uniform vec4 uCvPull;
+ uniform float uCvTime;
++${BARRIER_GLSL}
+ vec3 cvH3(vec3 p) {
+-  p = fract(p * vec3(0.1031, 0.1030, 0.0973));
+-  p += dot(p, p.yxz + 33.33);
+-  return fract((p.xxy + p.yxx) * p.zyx);
++  p = fract(cureBar(p * vec3(0.1031, 0.1030, 0.0973)));
++  p += cureDot(p, p.yxz + 33.33);
++  return fract(cureBar((p.xxy + p.yxx) * p.zyx));
+ }
+ // What the last look at the diagram leaves for the threads of the lanes: the distances to the three nearest lanes
+ // of the cell (lattice units, cvNear.x the least) and the ways up from the two nearest (unit length).
+diff --git a/src/stops/sun/corona.ts b/src/stops/sun/corona.ts
+index 23c0255..87d3626 100644
+--- a/src/stops/sun/corona.ts
++++ b/src/stops/sun/corona.ts
+@@ -1,6 +1,7 @@
+ import * as THREE from 'three'
+ import { diagUniform } from '../../diagnostics/diag'
+ import { INVERSE_FILMIC_GLSL } from '../../post/chain'
++import { BARRIER_GLSL } from '../../core/barrier'
+ 
+ export interface CoronaLook {
+   inner: number
+@@ -46,10 +47,11 @@ in vec3 vClip;
+ out vec4 outColor;
+ ${INVERSE_FILMIC_GLSL}
+ const float TAU = 6.283185307179586;
++${BARRIER_GLSL}
+ float hash(vec2 p) {
+-  vec3 p3 = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973));
+-  p3 += dot(p3, p3.yzx + 33.33);
+-  return fract((p3.x + p3.y) * p3.z);
++  vec3 p3 = fract(cureBar(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973)));
++  p3 += cureDot(p3, p3.yzx + 33.33);
++  return fract(cureBar((p3.x + p3.y) * p3.z));
+ }
+ float cells(vec2 p, float wrap) {
+   vec2 i = floor(p);
+diff --git a/src/stops/sun/fringe.ts b/src/stops/sun/fringe.ts
+index e009dc1..f2a44a8 100644
+--- a/src/stops/sun/fringe.ts
++++ b/src/stops/sun/fringe.ts
+@@ -3,6 +3,7 @@ import { diagUniform, gradUniform } from '../../diagnostics/diag'
+ import { INVERSE_FILMIC_GLSL } from '../../post/chain'
+ import { STAGE_GLSL, stage } from './stage'
+ import haze from './haze.json'
++import { BARRIER_GLSL } from '../../core/barrier'
+ 
+ export interface FringeLook {
+   reachDeg: number
+@@ -50,10 +51,11 @@ const float HAZE_GAIN = ${haze.gain.toFixed(4)};
+ const float HAZE_RISE = ${THREE.MathUtils.degToRad(haze.riseDeg).toFixed(8)};
+ const float HAZE_UNDER = ${haze.under.toFixed(6)};
+ const vec2 HAZE_UNDER_EL = vec2(${THREE.MathUtils.degToRad(haze.underDeg[0]!).toFixed(8)}, ${THREE.MathUtils.degToRad(haze.underDeg[1]!).toFixed(8)});
++${BARRIER_GLSL}
+ float fh(float a, float b) {
+-  vec3 q = fract(vec3(a, b, a + b) * vec3(0.1031, 0.1030, 0.0973));
+-  q += dot(q, q.yxz + 33.33);
+-  return fract((q.x + q.y) * q.z);
++  vec3 q = fract(cureBar(vec3(a, b, a + b) * vec3(0.1031, 0.1030, 0.0973)));
++  q += cureDot(q, q.yxz + 33.33);
++  return fract(cureBar((q.x + q.y) * q.z));
+ }
+ // One spicule as a jet: it shoots up, slows, and falls back, then rests until its next turn. 0 at rest, 1 at the top.
+ float jet(float lane, float seed, float t) {
+diff --git a/src/stops/sun/jets.ts b/src/stops/sun/jets.ts
+index 45235c2..a668ba4 100644
+--- a/src/stops/sun/jets.ts
++++ b/src/stops/sun/jets.ts
+@@ -4,6 +4,7 @@ import { INVERSE_FILMIC_GLSL } from '../../post/chain'
+ import { STAGE_GLSL } from './stage'
+ import data from './convect.json'
+ import place from './place.json'
++import { BARRIER_GLSL } from '../../core/barrier'
+ 
+ /**
+  * What stands over the ground of the close view: a forest of jets as geometry and the glow of the thin hot layer
+@@ -32,10 +33,11 @@ uniform vec2 uJetAway;
+ out vec3 vJet;
+ out vec3 vClip;
+ ${STAGE_GLSL}
++${BARRIER_GLSL}
+ vec3 jh(vec3 p) {
+-  p = fract(p * vec3(0.1031, 0.1030, 0.0973));
+-  p += dot(p, p.yxz + 33.33);
+-  return fract((p.xxy + p.yxx) * p.zyx);
++  p = fract(cureBar(p * vec3(0.1031, 0.1030, 0.0973)));
++  p += cureDot(p, p.yxz + 33.33);
++  return fract(cureBar((p.xxy + p.yxx) * p.zyx));
+ }
+ // a slow field over the ground, 0 to 1
+ float jn(vec2 p) {
+diff --git a/src/stops/sun/loops.ts b/src/stops/sun/loops.ts
+index cef1f20..b69baca 100644
+--- a/src/stops/sun/loops.ts
++++ b/src/stops/sun/loops.ts
+@@ -5,6 +5,7 @@ import { GRADE_GLSL } from './grade'
+ import { STAGE_GLSL, stage } from './stage'
+ import arcade from './arcade.json'
+ import { formatUniform } from './format'
++import { BARRIER_GLSL } from '../../core/barrier'
+ 
+ export interface LoopsLook {
+   grid: [number, number]
+@@ -140,10 +141,11 @@ ${INVERSE_FILMIC_GLSL}
+ ${STAGE_GLSL}
+ ${GRADE_GLSL}
+ // The life of the arcade (mail 228). Time is the only input; the numbers are in arcade.json.
++${BARRIER_GLSL}
+ float lh(float a, float b) {
+-  vec3 q = fract(vec3(a, b, a + b) * vec3(0.1031, 0.1030, 0.0973));
+-  q += dot(q, q.yxz + 33.33);
+-  return fract((q.x + q.y) * q.z);
++  vec3 q = fract(cureBar(vec3(a, b, a + b) * vec3(0.1031, 0.1030, 0.0973)));
++  q += cureDot(q, q.yxz + 33.33);
++  return fract(cureBar((q.x + q.y) * q.z));
+ }
+ // The arcade breathes and sways: the place the picture is read from moves across the strands, by a wave
+ // that runs over the strands, so neighbours move against each other. Nothing moves at the feet.
+diff --git a/src/terrain/relief.ts b/src/terrain/relief.ts
+index e0aef93..ce3a21a 100644
+--- a/src/terrain/relief.ts
++++ b/src/terrain/relief.ts
+@@ -6,6 +6,7 @@ import { INVERSE_FILMIC_GLSL } from '../post/chain'
+ import { MAX_MARK, reach, reachNeeded, uniformCells } from './shield'
+ import { AIR_LAW_GLSL, AIR_LAW_KNOTS_GLSL, AIR_LAW_SCALE_HEIGHT, type AirKnots } from './air'
+ import { CREST_BEHIND, crestCells, crestEnds, crestField, crestRim, crestRing, crestTexels, type CrestNumbers } from './crest'
++import { BARRIER_GLSL } from '../core/barrier'
+ 
+ export interface ReliefLayerDef {
+   color: string
+@@ -82,10 +83,11 @@ export interface ReliefCrest { layer: string; step: number; walk: number; under:
+ export interface ReliefMotion { mistSpeed: number; dustSpeed: number; dustDir: [number, number]; mesh: number; air?: ReliefAir; airLaw?: ReliefAirLaw; valley?: ReliefValley; pitchDeg?: number; apron?: ReliefApron; ridge?: ReliefRidge; crest?: ReliefCrest[] }
+ 
+ export const NOISE_GLSL = /* glsl */ `
++${BARRIER_GLSL}
+ float vhash(vec3 p) {
+-  p = fract(p * vec3(0.1031, 0.1030, 0.0973));
+-  p += dot(p, p.yxz + 33.33);
+-  return fract((p.x + p.y) * p.z);
++  p = fract(cureBar(p * vec3(0.1031, 0.1030, 0.0973)));
++  p += cureDot(p, p.yxz + 33.33);
++  return fract(cureBar((p.x + p.y) * p.z));
+ }
+ float vnoise(vec3 p) {
+   vec3 i = floor(p);

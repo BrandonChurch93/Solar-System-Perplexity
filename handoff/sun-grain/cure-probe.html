@@ -1,0 +1,44 @@
+<!doctype html><meta charset=utf-8><title>cure probe</title><pre id=o>running</pre>
+<script>
+const W = 256, H = 256;
+const c = document.createElement('canvas'); c.width = W; c.height = H;
+const gl = c.getContext('webgl2');
+const log = [];
+if (!gl || !gl.getExtension('EXT_color_buffer_float')) { document.getElementById('o').textContent = 'no webgl2 float target'; throw 0; }
+const ei = gl.getExtension('WEBGL_debug_renderer_info');
+log.push('renderer: ' + (ei ? gl.getParameter(ei.UNMASKED_RENDERER_WEBGL) : 'n/a'));
+const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA32F, W, H);
+const fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+gl.viewport(0, 0, W, H);
+const vs = `#version 300 es\nin vec2 a; void main() { gl_Position = vec4(a, 0.0, 1.0); }`;
+const head = `#version 300 es
+precision highp float; precision highp int; out vec4 o; uniform vec4 uK; uniform highp uint uCZ;
+float nfx(float x) { return uintBitsToFloat(floatBitsToUint(x) ^ uCZ); }
+vec2 nfx(vec2 x) { return uintBitsToFloat(floatBitsToUint(x) ^ uvec2(uCZ)); }
+vec3 nfx(vec3 x) { return uintBitsToFloat(floatBitsToUint(x) ^ uvec3(uCZ)); }
+float dotRN(vec3 a, vec3 b) { return (nfx(a.x * b.x) + nfx(a.y * b.y)) + nfx(a.z * b.z); }
+// plain: the Sun's cvH3
+vec3 cvH3(vec3 p) { p = fract(p * vec3(0.1031, 0.1030, 0.0973)); p += dot(p, p.yxz + 33.33); return fract((p.xxy + p.yxx) * p.zyx); }
+// cure: barrier on every product (what cureC does)
+vec3 cvH3C(vec3 p) { p = fract(nfx(p * vec3(0.1031, 0.1030, 0.0973))); p += dotRN(p, p.yxz + 33.33); return fract(nfx((p.xxy + p.yxx) * p.zyx)); }
+// fused candidates a card may make: first sum fused, second fused, both (exact fma through Dekker is in the page of the Builder; here only the compiler decides)
+`;
+const fsrc = head + `void main() { vec2 h = floor(gl_FragCoord.xy) - 128.0 + uK.xy; vec3 q = vec3(h, uK.z); vec3 r = cvH3C(q); vec3 s = cvH3(q); o = vec4(r.x, s.x, r.y, s.y); }`;
+const fsrc2 = head + `void main() { vec2 h = floor(gl_FragCoord.xy) - 128.0 + uK.xy; vec3 q = vec3(h, uK.z); vec3 r = cvH3C(q); vec3 s = cvH3(q); o = vec4(r.z, s.z, 0.0, 0.0); }`;
+const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+function run(fs, k) {
+  const mk = (t, s) => { const sh = gl.createShader(t); gl.shaderSource(sh, s); gl.compileShader(sh); if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh)); return sh; };
+  const p = gl.createProgram(); gl.attachShader(p, mk(gl.VERTEX_SHADER, vs)); gl.attachShader(p, mk(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p);
+  gl.useProgram(p); const l = gl.getAttribLocation(p, 'a'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
+  gl.uniform4f(gl.getUniformLocation(p, 'uK'), k[0], k[1], k[2], k[3]);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  const o = new Float32Array(W * H * 4); gl.readPixels(0, 0, W, H, gl.RGBA, gl.FLOAT, o); return new Uint32Array(o.buffer);
+}
+for (const [tag, k] of [['a', [0, 0, 3.1, 0]], ['b', [300, -200, 25.7, 0]], ['c', [-5000, 7000, 1234.5, 0]], ['d', [0, 0, 0, 0]]]) {
+  const u = run(fsrc, k), v = run(fsrc2, k); let bad = 0;
+  for (let i = 0; i < W * H; i++) { if (u[i * 4] !== u[i * 4 + 1] || u[i * 4 + 2] !== u[i * 4 + 3] || v[i * 4] !== v[i * 4 + 1]) bad++; }
+  log.push('cvH3 cure against plain, set ' + tag + ': cells ' + W * H + ', unequal ' + bad);
+}
+log.push('Reading: plain and cure are both compiled by this card. Unequal 0 means this card gives the same bits with and without the barrier. Unequal above 0 means this card fuses the plain hash differently from the software and the barrier removes it.');
+document.getElementById('o').textContent = log.join('\n');
+</script>
