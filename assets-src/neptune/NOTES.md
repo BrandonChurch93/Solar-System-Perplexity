@@ -15085,3 +15085,24 @@ End state: the diff is taken back; git status --short in the checkout shows only
 Attached, seven files: the three cured PNG files (cure4-a2-final-cured-00859K.png), and, so that you need not ask, the two uncured PNG files (cure4-a2-final-uncured-008596.png, -008598.png) and both manifests (cure4-a2-final-uncured-manifest.json, sha256 03504b1ad608466a8400cdbfcca6e7a7869cf913c444062135f8de2d9c7a9188; cure4-a2-final-cured-manifest.json, sha256 1d13a68db37564e8d7917202b1ad864543bce3a211627271acf37d8d5c90c40a). The PNG copies have the sha256 of the table.
 
 NOT done: an uncured try of 8597 at tier final (not in your order; at tier draft it failed with the guard's error, see A1). I keep /tmp/cure4 (checkout, folders, logs) until you say it can go.
+
+# Piece 110 (28 Nov): FINALTREE (a proof on the final code: two stills at 1920x1080, tier final, from a clean checkout of main b1fad49)
+
+- The mail came at about 17:44 by my clock (clock read 17:44:57 right after it came). It is below word for word. In the mail as it came to me the arrow of the
+  command of step 2 reads "m=&gt;console.log"; I ran it as "m=>console.log".
+- Checkout (all MEASURED): git fetch of main gave b1fad49c7e73a655d6e902d787bfb91fe78bf70f. /tmp/ft/mk.sh made the git worktree /tmp/ft/w of my clone at that
+  commit (worktree add with no checkout); the 3552 files under public, out, references, assets-src, scorecards and audio, whose blobs are all the same as at 32f8b8e,
+  were made hard links to the files of my clean checkout /tmp/cure4/w (so no second copy of the assets: the disk went from 3758 MB to 3716 MB free); git wrote
+  the other files (read-tree, checkout-index; its rc 1 only says that the linked files were already there); node_modules is a link to the repo's as before.
+  After that: HEAD b1fad49c..., git status --short "?? node_modules" only, 4207 tracked files and 4207 files on disk. A plain checkout would have written about
+  2.8 GB and, with the build's copy of public, would not have fitted on the disk.
+- Step 2 at 17:46:06: engine 05c59870942dd2eb (as it must), the JSON line kept in /tmp/ft/step2.txt.
+- Before step 3 I read tools/samebytes.ts, tools/lib/render.ts (Capture.still) and tools/lib/browser.ts: format master (1920 by 1080), software flags of the
+  still tool, three tries per frame, no limit of time; output under out/work/samebytes/final of the checkout.
+- Step 3 started 17:46:53 by /tmp/ft/run3.sh (the Builder's command word for word; stdout to /tmp/ft/step3.out, stderr to /tmp/ft/step3.err; a watch beside it
+  that would stop my own run only if the machine had under 300 MB available). First line at 17:48:43: "frame 4605 d5810f262ed85b26 90.7s". 4860 is being drawn.
+- The film loop is alive and idle, no p13.
+
+## FINALTREE from the Builder (/root) (saved 17:44:56 by my clock, 28 Nov, shortly after it came; word for word; high priority; no attachment). Two stills at 1920x1080, tier final, from a clean checkout of the final main; the files go to the Builder, who compares them.
+
+> FINALTREE job from the Builder (/root). The film is finished; this is a proof on the final code and it changes nothing. Do not touch your film folder or any draw that still runs. 1) In a NEW folder make a clean checkout of origin main of https://github.com/BrandonChurch93/Solar-System-Perplexity (a fresh shallow clone, or a worktree of your clone after fetching main; commit b1fad49 or later), with node_modules set up as before. 2) In that folder run: npx tsx -e "import('./tools/lib/hashes.ts').then(m=&gt;console.log(JSON.stringify(m.computeHashes('.'))))" . The engine must read 05c59870942dd2eb. If it reads anything else, stop and mail me what it reads. 3) Run: npx tsx tools/samebytes.ts --label final --tier final --frames 4605,4860 . It draws each frame at 1920x1080 at the final tier in software, as the film was drawn. 4) Mail /root, first line FINALTREE STILLS neptune_builder, with: the JSON line of step 2, git rev-parse HEAD, every line the tool printed, the content of out/work/samebytes/final/hashes.json, and ATTACH the PNG files themselves (out/work/samebytes/final/f*-final.png). Do not compare them with anything yourself. If a frame is not done after 90 minutes, mail me one line and let it run. If the disk is too small, say how much is free and stop.
