@@ -25,3 +25,20 @@ Until there is an answer, the GPU is idle after the third stop. Nothing is delet
 ## Times
 
 - Render start: 01:10:10 MST. First failure at 8597: about 06:08 MST. Frames whole: 8597 of 10800 (79.6 percent).
+
+## Update 06:20 MST: three stops at 8597, render stopped (W7)
+
+- Stop 1: task ended 06:11:40 MST. Restart 2: 06:12:06 to 06:13:51, stopped at 8597 (tries 1 to 3). Restart 3: 06:13:59 to 06:15:45, stopped at 8597 (tries 1 to 3).
+- By W7 I start it no more and wait for your answer above. Kept on disk: `out/work/capture/uhd-r2-final/` with `parts/` (parts 1 to 14), `frames/` (197 PNG, 8400 to 8596) and `manifest.json`.
+- The stack of the last try ends:
+
+```
+capture: frame 8597 failed (Error: page.evaluate: Error: uranus: the stars turn between two sky aims in a sample where the surface plate does not hide them). A fresh page, try 3 of 3.
+capture: page.evaluate: Error: uranus: the stars turn between two sky aims in a sample where the surface plate does not hide them
+    at Wo.renderSample (http://127.0.0.1:53493/assets/index-Ls1YGKCk.js:4755:10274)
+    at http://127.0.0.1:53493/assets/index-Ls1YGKCk.js:4755:7390
+    at Array.forEach (<anonymous>)
+    at Wo.drawFrame (http://127.0.0.1:53493/assets/index-Ls1YGKCk.js:4755:7264)
+    at Wo.renderFrame (http://127.0.0.1:53493/assets/index-Ls1YGKCk.js:4755:6710)
+    at async Object.renderFrame (http://127.0.0.1:53493/assets/index-Ls1YGKCk.js:4755:19463)
+```
