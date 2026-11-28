@@ -57,7 +57,23 @@
 
 ## Upload
 
-`gh auth status`: not logged in. So nothing has been uploaded yet. Brandon has been told both ways (W8): `gh auth login` and then I run the two commands of W8, or the browser page `https://github.com/BrandonChurch93/Solar-System-Perplexity/releases/new` with the tag `local-render-4k60`. The address of the release will be added here when there is one.
+**Release: https://github.com/BrandonChurch93/Solar-System-Perplexity/releases/tag/local-render-4k60**
+
+- Brandon signed `gh` in on this PC at about 11:37 MST (device login as BrandonChurch93, approved in his browser).
+- The 4K film was uploaded first and alone, 11:37:54 to 11:43:43 MST. The other five files followed with `gh release upload` right after.
+- All six files are on the release. GitHub writes dots for the spaces in the names:
+
+| Asset | Bytes | sha256 by GitHub |
+|---|---|---|
+| `Solar.System.Fly-Through.-.Without.Prompt.4K.60.fps.-.3840x2160.mp4` | 1,703,946,073 | `29b25fdc067af6ac83e2bae80bd76c3179091cb4b4b7610cc566c2055a4f770d`, equal to the local file |
+| `Solar.System.Fly-Through.-.Without.Prompt.60.fps.from.the.4K.picture.-.1920x1080.mp4` | 507,112,956 | `ac020c46eea2e3f45de817eaca92216fb06618f34534fc89dfded946da0531a1`, equal to the local file |
+| `finish-report.json` | 2,974 | |
+| `manifest.json` | 1,708 | |
+| `REPORT.md` | 8,049 | |
+| `report.json` | 20,950 | |
+
+- Direct link to the 4K film: https://github.com/BrandonChurch93/Solar-System-Perplexity/releases/download/local-render-4k60/Solar.System.Fly-Through.-.Without.Prompt.4K.60.fps.-.3840x2160.mp4
+- The films stay on the PC until the Builder confirms the release is good. After that, the render files are deleted, by Brandon's standing decision, and he decides on the two local films.
 
 ## Last 40 lines of render-uhd.log
 
