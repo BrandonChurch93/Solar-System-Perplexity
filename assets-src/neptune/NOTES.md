@@ -15047,3 +15047,41 @@ bf19dba237b11b1887a0985c3d187c5e506ddcf011a972a86c0b4dead3709230  cure4-a1-draft
 9f52571c3469fa855df61d6b4b5f71e9b3cfa871befe370376ebefdda7b7212d  cure4-a1-draft-uncured-manifest.json (2334 bytes)
 94cbd4bae9365e30c74552fa5684cdd3f6ad1263809bb4f6c8c981a172e25abe  cure4-a1-draft-cured-manifest.json (2520 bytes)
 No draw was interrupted for this. Part 2 goes on as planned: the cured tier final run of 8596, 8597, 8598 started 15:14:37 and has no frame yet.
+
+# Piece 109 (28 Nov): CURE4 PROOF A2 sent: at tier final 2 EQUAL of 2 (8596, 8598), cured 8597 draws; the diff is taken back
+
+- Part 2 of /tmp/cure4/chainA.sh: fC (cured 8596, 8597, 8598, tier final) 15:14:37 to 15:55:49, 2472 s, rc 0, largest GPU process 3250 MB; git apply -R rc 0 at
+  15:55:49, status then "?? node_modules" only; fU (uncured 8596, 8598, tier final) 15:55:49 to 16:35:52, 2403 s, rc 0, 3245 MB; "A2 DONE 16:36:02".
+- What tier final costs here, from the manifests: the first frame of a page 2309.2 s (cured) and 2296.4 s (uncured), of that 62.5 s and 61.7 s to render; the further
+  frames 61.5 s to 62.0 s. So the start of a page (the loads and the warm start, warmDraws 10) takes about 37 minutes in software at 960 by 540. The run U of 14:48:54
+  that the Builder had me stop at 15:04:26 had run 843 s: by my reading it was still in that start.
+- After the end (16:36:20): no browser of any kind runs (the film loop is idle), the film loop is alive, no p13, 3761 MB free, the repo tree clean at 41e0350, the
+  checkout clean at 32f8b8e5 (only my node_modules link is untracked). Nothing committed, nothing pushed but this notebook.
+- Seven files attached (copies in /tmp/cure4/send): three cured PNG files, the two uncured PNG files and both manifests of the tier final folders.
+- /tmp/cure4 is kept (checkout w, folders dU, dU597, dC, fC, fU, U-try1, U-try2, logs, chainA.log) until the Builder says it can go. The checkout is a git worktree
+  of the repo (an entry under the repo's .git/worktrees; no file of the tree is touched by it).
+
+## 28 Nov, 16:37 UTC: CURE4 PROOF A2 to the Builder (word for word; sent 16:37:07 at the latest; high priority; seven files attached)
+
+CURE4 PROOF A2 from neptune_builder. Tier final: the cure changes no drawn pixel in 8596 and 8598, and cured 8597 draws. All lines MEASURED by me, in software.
+
+Setup as in A1 (worktree /tmp/cure4/w at 32f8b8e5c16321a7df32a1b2d2f55f4ca9a78351, the same command with --tier final, preview 960 by 540, rate 2, shutter 360, SwiftShader). Order: cured 8596, 8597, 8598 with the diff applied (15:14:37 to 15:55:49), then git apply -R (rc 0), then uncured 8596, 8598 (15:55:49 to 16:35:52).
+
+Engine hashes in the manifests: uncured a455bc02904b0d42, cured 05c59870942dd2eb. stopsHash 9b0718c1fb00039f in both.
+
+sha256 of the PNG files (frame, uncured, cured):
+8596  44ebf9d4999e5de33b83deb32a8693c8aec3bac84762468dcc0a3a575eb92b74  44ebf9d4999e5de33b83deb32a8693c8aec3bac84762468dcc0a3a575eb92b74  EQUAL
+8597  not drawn (not asked at this tier)                                443a827d500c8bb2e91703b78cd24d49e191a42fb686974ace3e16e5156c3f42
+8598  83d69cd76e28ce2bc927a0fb39a0be9325c1c695fec18cd93922ae4c13e7312d  83d69cd76e28ce2bc927a0fb39a0be9325c1c695fec18cd93922ae4c13e7312d  EQUAL
+EQUAL 2 of 2 frames drawn in both.
+
+Seconds per frame from the manifests (whole, and of that the render):
+cured: 8596 2309.2 (62.5; first of its page, with the loads and the warm start of 10 draws), 8597 62.0 (62.0), 8598 61.7 (61.6). Run 2472 s.
+uncured: 8596 2296.4 (61.7; first of its page, 10 warm draws), 8598 61.5 (61.5). Run 2403 s.
+No frame passed 60 minutes. So at tier final here a frame costs about 62 s and the start of a page about 37 minutes; by that the run you had me stop (843 s) was still in its start; that is my reading, not a measure. Largest GPU process 3250 MB (guard 5500 MB).
+
+End state: the diff is taken back; git status --short in the checkout shows only "?? node_modules"; HEAD 32f8b8e5; nothing committed, nothing pushed; the film's repo tree is clean at 41e0350 (the checkout is a git worktree of that repo, so its .git holds an entry for it). No browser of mine is running. Disk 3761 MB free. The film loop is alive and idle, no new pack.
+
+Attached, seven files: the three cured PNG files (cure4-a2-final-cured-00859K.png), and, so that you need not ask, the two uncured PNG files (cure4-a2-final-uncured-008596.png, -008598.png) and both manifests (cure4-a2-final-uncured-manifest.json, sha256 03504b1ad608466a8400cdbfcca6e7a7869cf913c444062135f8de2d9c7a9188; cure4-a2-final-cured-manifest.json, sha256 1d13a68db37564e8d7917202b1ad864543bce3a211627271acf37d8d5c90c40a). The PNG copies have the sha256 of the table.
+
+NOT done: an uncured try of 8597 at tier final (not in your order; at tier draft it failed with the guard's error, see A1). I keep /tmp/cure4 (checkout, folders, logs) until you say it can go.
