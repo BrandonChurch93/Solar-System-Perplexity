@@ -14912,3 +14912,15 @@ NOT DONE: test 2 (by your rule); the wide faults at every pixel left of the seam
 
 ATTACHED (three pictures, each: left the PC under Vulkan, middle my draw with the fault, right my unchanged draw; the left 220 columns, 3 times enlarged): vstrip-p3-t1b-pc-draw-t0.png (a, 0.001), vstrip-p3-t1c-pc-draw-t0.png (b), vstrip-p3-t1d-pc-draw-t0.png (c).
 Film loop: running (pid 24747); pack p11 not yet out.
+
+## 28 Nov, 13:01 UTC: H60 pack p11 to the Builder (word for word; sent 13:01:23 at the latest; high priority; attached /tmp/h60-neptune_builder-p11.tar and /tmp/h60-neptune_builder-p11.txt; nothing else in it)
+
+H60 neptune_builder p11
+
+- The tar: 481280 bytes, sha256 82b4bc90fb3a56c457558b17b8a9fe85f014929e35cb4ee207d19bcd323bac17; it holds
+  jupiter.terrain.span3076-3083.mp4 (467537 bytes), each with its .json, and h60r-state.txt. The first line of the .txt
+  is 0; its PACK line: "PACK neptune_builder p11 13:01:13 chunks 1 left 1 failed 0 next: jupiter.terrain 3084-3089 list:
+  # neptune_builder v1". The last wrote line of the log: "wrote jupiter.terrain.part000.mp4 frames 3076-3083 render 4225
+  s encode 1.7 s". Delivered true.  The span 3076-3083 ran 4241 s by the T lines of the .txt (1795866632 to 1795870873),
+  beside my Neptune runs for LONGFRAME and VSTRIP P3. The next part, jupiter.terrain 3084-3089, was started by the loop
+  at 13:01:12 (pid 20616); 4651 MB free under /tmp. No browser of mine is running.
