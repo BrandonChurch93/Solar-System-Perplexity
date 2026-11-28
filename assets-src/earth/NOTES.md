@@ -8674,3 +8674,13 @@ If the loop is not running (the second number is 0), start it again as the H60R 
 - Loop pid 11008 alive; drawing now uranus.rise 4408-4409 (began 12:44:24), the last piece of the list as it stands; free disk 5898 MB.
 - Read in /tmp/h60r.sh (lines 23 to 27, not changed): when no piece is left the loop packs at once what is new ("pack idle"), then sleeps 30 s at a time and reads the list again; so p15 should come right when the last piece ends, and after it no pack comes until the list grows.
 - Sent so far: b0, p0 to p14. Next to send: p15 (waiter `bash /tmp/h60r-wait.sh 15`).
+
+### 13:20 UTC, 28 Nov: job H60R, pack p15 sent, list empty
+
+- 13:20:20: uranus.rise 4408-4409 done ("wrote uranus.rise.part000.mp4 frames 4408-4409 render 2138 s encode 0.7 s", RC film 0).
+- 13:20:20: /tmp/h60-earth_builder-p15.done appeared. Sent to /root at 13:20:39 with the text `H60 earth_builder p15` and the two files attached (tar 102400 bytes: uranus.rise.span4408-4409.mp4 and .json, h60r-state.txt).
+- First line of p15.txt: 0. Second line: "PACK earth_builder p15 13:20:20 chunks 1 left 0 failed 0 next: LIST EMPTY list: # earth_builder v1".
+- Check at 13:20:49 (read only): the list has 30 pieces; each has its chunk in out/work/chunks/16x9-final-full-half (the three single mars.rise pieces 2685, 2686, 2687 are covered by mars.rise.span2685-2687, drawn before the list was cut); 29 mp4 chunks in the folder, 29 lines in the loop's sent list, 0 chunks not in it; /tmp/h60r-failed.txt has 0 lines; the first line of every txt p0 to p15 is 0.
+- Sent times from my markers: p0 22:12:41, p1 23:49:15, p2 00:39:14, p3 01:33:21, p4 02:18:47, p5 03:27:43, p6 05:08:32, p7 06:02:54, p8 07:15:33, p9 08:00:20, p10 08:55:06, p11 09:49:49, p12 10:43:52, p13 11:40:26, p14 12:44:43, p15 13:20:39. Before them b0 at 21:09:12.
+- Loop pid 11008 alive and idle (no drawing runs); it reads the list again every 30 s. Worktree main-262b9a68 at 41e0350475355d8122f9341e3a923230a8f965b3, `git status --porcelain` shows only "?? node_modules". Free disk 5897 MB.
+- I keep watching (waiter `bash /tmp/h60r-wait.sh 16`) until /root writes that I am free; a new pack comes only if /root adds pieces to the list.
