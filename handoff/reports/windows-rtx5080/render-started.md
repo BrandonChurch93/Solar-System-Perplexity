@@ -38,3 +38,9 @@ LOOK. Nothing forbids the run, but a person reads these first:
 
 VERDICT: LOOK
 ```
+
+## Update 2026-11-28 08:36 MST: the rest of the film after CURE 4 (`9610b93`)
+
+- **Gate:** the test of `9610b93` under Direct3D 11, 08:27:33 to 08:35:41 MST, ended with **VERDICT: PASS** ("Every check held"). Engine hash `05c59870942dd2eb`. master 9916 passes under its own limit at 36.84 dB and 0.9185. Report: `9610b93-REPORT.md`, `9610b93-report.json` and the `9610b93-d3d11-*.jpg` pictures.
+- **Render:** started 08:36 MST with the W6 command `node node_modules/tsx/dist/cli.mjs tools/capture.ts --format uhd --rate 2 --tier final --expect-gpu "RTX 5080" --mixed >> render-uhd.log 2>&1`, in the same folder `out/work/capture/uhd-r2-final`, Direct3D 11.
+- **The tool found:** "10799 of 10800 frames are already there, 1 to render, in chunks of 600." So parts 1 to 14 and all PNG files were taken as whole; only 8597 is drawn. Parts 15 to 18 and the join follow, then W8.
