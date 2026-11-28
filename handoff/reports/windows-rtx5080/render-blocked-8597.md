@@ -42,3 +42,11 @@ capture: page.evaluate: Error: uranus: the stars turn between two sky aims in a 
     at Wo.renderFrame (http://127.0.0.1:53493/assets/index-Ls1YGKCk.js:4755:6710)
     at async Object.renderFrame (http://127.0.0.1:53493/assets/index-Ls1YGKCk.js:4755:19463)
 ```
+
+## Update 06:50 MST: on Brandon's word ("Continue with the build") the rest of the film is being drawn now, without 8597
+
+- **Command:** `node node_modules/tsx/dist/cli.mjs tools/capture.ts --format uhd --rate 2 --tier final --expect-gpu "RTX 5080" --from 8598 --chunk 0 --no-join >> render-uhd-rest.log 2>&1`, in the same folder `out/work/capture/uhd-r2-final`. Same commit `0562a78`, same Direct3D 11.
+- **Correction to my question above.** `--from 8598` alone would have been wrong. `chunksOf` would cut the run into parts from 8598 on (8598 to 9197 and so on), and then delete the PNG files after encoding those parts. The parts would not match the full run's parts (8400 to 8999, 9000 to 9599 and so on), so the full run would have to draw them again. With `--chunk 0` the frames stay as PNG files and no part is encoded. With `--no-join` no partial film is made.
+- **What the manifest does:** this run rewrites `manifest.json` with from 8598 to 10799 and an empty parts list. The 14 part files stay on disk untouched, and `wholePart` probes them again by their file when the full command runs.
+- **After your cure for 8597:** the plain command of W6 (no extra flag) is started again. It finds parts 1 to 14 whole, finds 8400 to 8596 and 8598 to 10799 as whole PNGs, draws only 8597 (plus whatever your cure makes the guard refuse, which you name), encodes parts 15 to 18 at their own bounds and joins the film. If your cure changes the code of the Uranus stop, the guard on stopsHash refuses this folder unless `--mixed` is given. Please say which it is.
+- **Disk:** about 2,203 PNG files at 16 MB, about 35 GB, against 1.2 TB free.
