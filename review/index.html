@@ -155,7 +155,7 @@ h2 { font-size: clamp(30px, 4.6vw, 58px); line-height: 1.08; letter-spacing: -.0
 <section class="made wrap" aria-labelledby="made">
   <h2 class="say" id="made">How it was made</h2>
   <div class="grid">
-    <div><h3>Nothing here was filmed.</h3><p>Every frame is drawn by a program, in a web browser, one frame at a time. Three.js draws the worlds, their weather and their light. Then the frames are joined: <span data-f="frames">5,400</span> of them, <span data-f="fpsword">thirty</span> for each second.</p></div>
+    <div><h3>Nothing here was filmed.</h3><p>Every frame is drawn by a program, in a web browser, one frame at a time. Three.js draws the worlds, their weather and their light. Then the frames are joined: <span data-f="frames">10,800</span> of them, <span data-f="fpsword">sixty</span> for each second.</p></div>
     <div><h3>Each world was a picture first.</h3><p>Before any code, every world had two approved pictures: one of the whole world, one from just above its surface. The code was written to match them, and then it was flown.</p></div>
     <div><h3>It is one flight.</h3><p>The camera never lands. It comes to a world, holds, dives to the surface, rises and leaves for the next. Nine times, from the Sun to Neptune. Then it keeps going, and looks back.</p></div>
     <div><h3>The voice.</h3><p>Nineteen lines, spoken by a generated voice. Each word comes onto the screen at the moment it is spoken, on a haze of violet. There is no box around the words.</p></div>
@@ -164,8 +164,8 @@ h2 { font-size: clamp(30px, 4.6vw, 58px); line-height: 1.08; letter-spacing: -.0
   </div>
   <div class="count" aria-label="The film in numbers">
     <div><b>3:00</b>minutes</div>
-    <div><b data-f="frames">5,400</b>frames</div>
-    <div><b data-f="fps">30</b>frames a second</div>
+    <div><b data-f="frames">10,800</b>frames</div>
+    <div><b data-f="fps">60</b>frames a second</div>
     <div><b>1920 x 1080</b>pixels</div>
     <div><b>9</b>worlds</div>
     <div><b>19</b>spoken lines</div>
@@ -184,7 +184,7 @@ h2 { font-size: clamp(30px, 4.6vw, 58px); line-height: 1.08; letter-spacing: -.0
 <script src="assets/vendor/hls.light.min.js"></script>
 <script>
 // The film in numbers. Change these when the film file changes; the page reads them everywhere.
-var FILM = { seconds: 180, frames: '5,400', fps: '30', fpsword: 'thirty' };
+var FILM = { seconds: 180, frames: '10,800', fps: '60', fpsword: 'sixty' };
 // The nine stops: where each begins in the film (seconds) and the film's own words for it.
 var STOPS = [
   { id: 'sun', name: 'The Sun', short: 'Sun', t: 0, first: 'surface', line: 'It begins here. On the surface of a star.' },
@@ -271,9 +271,13 @@ STOPS.forEach(function (s) {
 // The host does not answer requests for a part of a file, so one large file could only be played from its start
 // and could not be searched. Pieces need no such requests: any place in the film opens at once.
 // Nothing of the film is loaded before the visitor asks for it.
+// media/film.m3u8 names three copies of the film, cut at the same moments: the full 60 fps film as it was rendered
+// (film-hi.m3u8), a lighter 60 fps copy of the same size (film-lo.m3u8) and a small 30 fps copy for slow lines
+// (film-720.m3u8). The player measures the line with the first small piece (startLevel -1), starts with the heaviest
+// copy the line carries and changes between the copies at a piece boundary while the film runs.
 var SRC = 'media/film.m3u8', hls = null, started = false, want = null;
 if (window.Hls && Hls.isSupported()) {
-  hls = new Hls({ autoStartLoad: false, maxBufferLength: 16, maxMaxBufferLength: 32, backBufferLength: 20, maxBufferSize: 90 * 1000 * 1000 });
+  hls = new Hls({ autoStartLoad: false, startLevel: -1, maxBufferLength: 16, maxMaxBufferLength: 32, backBufferLength: 20, maxBufferSize: 90 * 1000 * 1000 });
   hls.on(Hls.Events.ERROR, function (e, d) {
     if (!d || !d.fatal) return;
     if (d.type === Hls.ErrorTypes.NETWORK_ERROR) { setTimeout(function () { hls.startLoad(); }, 1500); }
