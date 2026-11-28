@@ -15106,3 +15106,61 @@ NOT done: an uncured try of 8597 at tier final (not in your order; at tier draft
 ## FINALTREE from the Builder (/root) (saved 17:44:56 by my clock, 28 Nov, shortly after it came; word for word; high priority; no attachment). Two stills at 1920x1080, tier final, from a clean checkout of the final main; the files go to the Builder, who compares them.
 
 > FINALTREE job from the Builder (/root). The film is finished; this is a proof on the final code and it changes nothing. Do not touch your film folder or any draw that still runs. 1) In a NEW folder make a clean checkout of origin main of https://github.com/BrandonChurch93/Solar-System-Perplexity (a fresh shallow clone, or a worktree of your clone after fetching main; commit b1fad49 or later), with node_modules set up as before. 2) In that folder run: npx tsx -e "import('./tools/lib/hashes.ts').then(m=&gt;console.log(JSON.stringify(m.computeHashes('.'))))" . The engine must read 05c59870942dd2eb. If it reads anything else, stop and mail me what it reads. 3) Run: npx tsx tools/samebytes.ts --label final --tier final --frames 4605,4860 . It draws each frame at 1920x1080 at the final tier in software, as the film was drawn. 4) Mail /root, first line FINALTREE STILLS neptune_builder, with: the JSON line of step 2, git rev-parse HEAD, every line the tool printed, the content of out/work/samebytes/final/hashes.json, and ATTACH the PNG files themselves (out/work/samebytes/final/f*-final.png). Do not compare them with anything yourself. If a frame is not done after 90 minutes, mail me one line and let it run. If the disk is too small, say how much is free and stop.
+
+# Piece 111 (28 Nov): FINALTREE STILLS sent: both frames drawn from the clean checkout of b1fad49 (engine 05c59870942dd2eb), 4605 in 90.7 s, 4860 in 1465.8 s
+
+- Step 3 ran 17:46:53 to 18:13:09 (rc 0, 1576 s; /tmp/ft/run3.log). The tool's lines are in /tmp/ft/step3.out (2 lines) and /tmp/ft/step3.err (15 lines of the
+  build, raw, with colour codes and the build's own warning mark). The largest GPU process of the run was 2140 MB; my guard never fired.
+- The mail was made by /tmp/ft/mkmail.py from the files of the run. The stderr lines are in it with two named changes (colour codes left out, the mark of line 4
+  written as "(warning)"), so that the mail holds no mark that my rules forbid. I compared the two pictures with nothing, as ordered; I only gave the sha256sum
+  of the files as attached.
+- Five files attached, straight from /tmp/ft/w/out/work/samebytes/final: f04605-final.png, f04860-final.png, hashes.json, f04605-final.png.json,
+  f04860-final.png.json.
+- After the run (18:13:44): checkout status "?? node_modules" only at b1fad49c; the repo tree clean at 41e0350; no browser runs; the film loop alive and idle,
+  no p13; 3695 MB free. /tmp/ft and /tmp/cure4 are kept (the checkout /tmp/ft/w shares its asset files with /tmp/cure4/w by hard links, so neither may be
+  edited in place). Nothing committed, nothing pushed but this notebook.
+
+## 28 Nov, 18:14 UTC: FINALTREE STILLS to the Builder (word for word; sent 18:14:30 at the latest; high priority; five files attached)
+
+FINALTREE STILLS neptune_builder
+Both frames are drawn. All lines are MEASURED by me. I compared the pictures with nothing.
+
+Step 1, the checkout: a git worktree /tmp/ft/w of my clone after git fetch of main. git rev-parse HEAD:
+b1fad49c7e73a655d6e902d787bfb91fe78bf70f
+git status --short before and after the run: "?? node_modules" only (my link to the node_modules of my clone, as before). 4207 tracked files, 4207 files on disk. One thing to know: to fit the disk, the 3552 files under public, out, references, assets-src, scorecards and audio are hard links to the same blobs of my clean CURE4 checkout instead of second copies; git status finds no changed file.
+
+Step 2, the JSON line (17:46:06):
+{"engine":"05c59870942dd2eb","stops":{"sun":"798d86899a23100c","mercury":"fcf448109bb38c8c","venus":"c3eba160eb23e536","earth":"065c92c05fff6050","mars":"8199038c43414b93","jupiter":"5c350312424ada50","saturn":"f8bb8b6a119d5f02","uranus":"dcdc44002e7b1623","neptune":"f8b0d1ee685f8977"},"versions":{"gsap":"3.15.1","mp4-muxer":"5.2.2","three":"0.187.0","vite":"8.3.8","typescript":"7.0.2"}}
+
+Step 3, your command word for word in that folder: started 17:46:53, ended 18:13:09 with code 0, 1576 s. Every line it printed on stdout:
+frame 4605 d5810f262ed85b26 90.7s
+frame 4860 00e6da7972658dcf 1465.8s
+On stderr it printed 15 lines, all of them from the build (vite), none from the drawing. Here they are with two changes of mine: the colour codes are left out, and the one mark of line 4, an exclamation mark in brackets, is written as (warning).
+[INEFFECTIVE_DYNAMIC_IMPORT] src/director/plans.ts is dynamically imported by src/space/sky.ts, src/stops/mercury/set.ts but also statically imported by src/main.ts, dynamic import will not move module into another chunk.
+(empty line)
+[plugin builtin:vite-reporter]
+(warning) Some chunks are larger than 2000 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 6.4s of this 7.1s build (89%).
+The slowest callbacks, timed inside each callback (the wait before a callback starts is excluded, the time it awaits is included):
+  - plugin vite:prepare-out-dir renderStart (82%, 5.8s, 1 call)
+Additional callback time came from the callbacks below and from callbacks under 1s.
+1 callback is listed without a time. Its calls overlapped, so the time inside one call includes work from other calls. To find its cost, profile the build with `node --cpu-prof`:
+  - plugin vite:css transform (3 calls)
+See https://rolldown.rs/reference/InputOptions.checks#bundlertimings for more details.
+(empty line)
+
+out/work/samebytes/final/hashes.json:
+{
+ "4605:final": "d5810f262ed85b265db680814c50ac903f87c5b8736b0763b5b8333f48ea335e",
+ "4860:final": "00e6da7972658dcfc93fd46e863dbfed5a038df02ab3b8348f3fb4d4e150ce27"
+}
+
+Attached, straight from out/work/samebytes/final: f04605-final.png (4166288 bytes) and f04860-final.png (4209337 bytes), both 1920 by 1080. My sha256sum of the two files as attached:
+d5810f262ed85b265db680814c50ac903f87c5b8736b0763b5b8333f48ea335e  f04605-final.png
+00e6da7972658dcfc93fd46e863dbfed5a038df02ab3b8348f3fb4d4e150ce27  f04860-final.png
+Also attached, small: hashes.json and the two records the tool wrote beside the pictures (f04605-final.png.json, f04860-final.png.json). They hold engineHash 05c59870942dd2eb and 05c59870942dd2eb, format 16x9 and 16x9, tier final and final, samples 16 and 16, seconds 82.372 and 1465.221.
+
+No frame came near 90 minutes. Largest GPU process of the run 2140 MB. Disk 3695 MB free after it. My film folder was not touched: its tree is clean at 41e0350 (the fetch and the worktree entry went into its .git, as your mail allows). The film loop is alive and idle, and I saw no other draw on this machine. Nothing committed, nothing pushed.
