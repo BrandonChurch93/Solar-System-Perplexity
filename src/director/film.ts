@@ -11,7 +11,7 @@ import { coverWindow, segmentAtFrame } from './timeline'
 import { drawnMeasured, eyeHeightAt, eyeHeights, handoverFrame, handoverOf, horizonWeight, noSkyForced, placeWeight, shutterScales, skyTurnWeight, skyWeight, topForced } from './handover'
 import skyFrame from '../space/skyframe.json'
 import world from './world.json'
-import { aimAt, type SkyAims } from '../space/aim'
+import { aimAt, PLATE_REST, type SkyAims } from '../space/aim'
 import { CARRY, TravelShape, WORLD_ANSWER, WORLD_CORNER, WORLD_MISS, carryBend, carryWay, inFrame, outsideFrame, travelLook, worldCosts, worldLead } from '../space/travel/path'
 import { discShare, openSky } from '../space/travel/open'
 import { globeShare, sunStartsAt, wearShare } from '../space/farsun/share'
@@ -338,7 +338,10 @@ export class FilmDirector implements Director {
     const to = this.sky.patches[id]?.terrain
     if (!d || !to) return undefined
     const k = smoother(ramp(d.from, d.to, time))
-    return { aim: k <= 0 ? d.aim : k >= 1 ? to : d.aim.clone().slerp(to, k), turning: k > 0 && k < 1 }
+    // What is left of the turn to the nearer aim, in radians. The aims are not exactly of length 1, so the angle is taken from their directions.
+    const whole = 2 * Math.acos(Math.min(1, Math.abs(d.aim.dot(to)) / Math.sqrt(d.aim.lengthSq() * to.lengthSq())))
+    const rest = Math.min(k, 1 - k) * whole
+    return { aim: k <= 0 ? d.aim : k >= 1 ? to : d.aim.clone().slerp(to, k), turning: rest > PLATE_REST }
   }
 
   private skyAnchor(frame: number): THREE.Quaternion {
