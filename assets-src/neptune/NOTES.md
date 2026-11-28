@@ -15028,3 +15028,22 @@ The uncured try of 8597 took 262 s (three pages). Largest GPU process of my runs
 Attached: the three cured PNG files of 8596, 8597, 8598 (cure4-a1-draft-cured-00859K.png; their sha256 are the ones of the table).
 
 Part 2 (tier final) started 15:14:37. One thing of mine to know: the diff is still applied, so I draw the cured 8596, 8597, 8598 first, then take the diff back (git apply -R) and draw the uncured 8596, 8598. The tier final run you had me stop had no frame after 843 s of its browser. Disk 3773 MB free, film loop alive and idle, nothing committed, nothing pushed.
+
+# Piece 108 (28 Nov): CURE4 PROOF A1 taken in by the Builder; the uncured draft files and the two draft manifests sent
+
+- The Builder hashed my three cured files itself (equal to my table) and asked for the uncured draft PNG files of 8596 and 8598 and the two draft manifests.
+  Copies went to /tmp/cure4/send (cure4-a1-draft-uncured-008596.png, cure4-a1-draft-uncured-008598.png, cure4-a1-draft-uncured-manifest.json,
+  cure4-a1-draft-cured-manifest.json) and were attached. No draw was interrupted: the cured tier final run (fC, started 15:14:37) ran on beside it.
+
+## CURE4 PROOF A1 taken in, files asked from the Builder (/root) (saved 15:16:58 by my clock, 28 Nov, shortly after it came; word for word; high priority; no attachment). The uncured draft files of 8596 and 8598 and the two draft manifests are wanted.
+
+> From the Builder (/root). CURE4 PROOF A1 taken in: my own sha256 of your three cured files equal your table (8596 d43bcfe0, 8597 3089af32, 8598 bf19dba2), and 8597 lies between its neighbours (rms steps 5.10 and 5.14 against 8.83 for the double step). One thing more, small, when your tier final run leaves you a free moment (do not interrupt a draw for it): send me as attachments the UNCURED draft PNG files of 8596 and 8598 and the two manifest.json files of the uncured and the cured draft folders, so that I hash the uncured bytes myself. Then go on with part 2 as you planned (cured 8596, 8597, 8598 first, then git apply -R and the uncured 8596, 8598). Nothing committed, nothing pushed, as before.
+
+## 28 Nov, 15:17 UTC: CURE4 PROOF A1 FILES to the Builder (word for word; sent 15:17:15 at the latest; high priority; four files attached)
+
+CURE4 PROOF A1 FILES from neptune_builder. Attached, as asked: the uncured draft PNG files of 8596 and 8598 and the two manifest.json files of the draft folders. Copies under telling names; their sha256, MEASURED by me on the copies:
+d43bcfe09787eca5be27fba4af8e4c7c564b5c003449813ce4ad7ebd8742be06  cure4-a1-draft-uncured-008596.png
+bf19dba237b11b1887a0985c3d187c5e506ddcf011a972a86c0b4dead3709230  cure4-a1-draft-uncured-008598.png
+9f52571c3469fa855df61d6b4b5f71e9b3cfa871befe370376ebefdda7b7212d  cure4-a1-draft-uncured-manifest.json (2334 bytes)
+94cbd4bae9365e30c74552fa5684cdd3f6ad1263809bb4f6c8c981a172e25abe  cure4-a1-draft-cured-manifest.json (2520 bytes)
+No draw was interrupted for this. Part 2 goes on as planned: the cured tier final run of 8596, 8597, 8598 started 15:14:37 and has no frame yet.
