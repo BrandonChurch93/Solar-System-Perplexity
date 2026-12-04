@@ -61,8 +61,8 @@ A narration of nineteen lines runs over one piece of music. Each word comes onto
 
 | File | Alt text | Caption |
 |---|---|---|
-| Solar System Fly-Through - Portfolio Screenshot - 1600x800.webp | Saturn and its rings seen from above the ring plane, with the shadow of the planet across the rings and stars behind. | Saturn, whole: the first frame of the card loop. |
-| Solar System Fly-Through - Portfolio Looping Video - 1600x800.mp4 | Saturn turns slowly inside its rings while the camera drifts a short way and comes back. | Eight seconds of the Saturn hold, eased out and back. |
+| Solar System Fly-Through - Portfolio Screenshot - 1600x800.webp | The whole Sun as a granulated orange globe with dark spots, a bright corona and loops of plasma, stars behind. | The Sun, whole: the first frame of the card video. |
+| Solar System Fly-Through - Portfolio Looping Video - 1600x800.mp4 | The Sun holds for a moment, then the camera flies to Mercury, which grows from a point to a cratered, half lit globe with the Sun behind it. | Seven seconds; it starts over. |
 | Solar System Fly-Through - Poster - 1920x1080.webp | Saturn fills the frame with its rings tilted toward the camera and a small moon above. | Saturn, held whole, shown before the film plays. |
 | Solar System Fly-Through - Portfolio Video - 1920x1080.mp4 | The whole film: a three minute flight past nine worlds, from the surface of the Sun to the far side of Neptune, with narration, music and each word on screen as it is spoken. | The film, three minutes, with its sound and its subtitles. |
 | Solar System Fly-Through - Portfolio Still 01 - Sun whole view - 1920x1080.webp | The whole Sun as a granulated orange sphere with dark spots, a ragged corona and loops of plasma at its edge. | The Sun, whole, as the flight begins to pull away. |
